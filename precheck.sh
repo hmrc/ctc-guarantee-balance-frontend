@@ -1,1 +1,2 @@
-sbt clean scalafmt scalafmtSbt Test/scalafmt scalafmtCheckAll Test/compile
+#!/bin/bash
+sbt clean scalafmtSbt scalafmt Test/scalafmt it/scalafmt scalafmtCheckAll coverage test it/test coverageReport
