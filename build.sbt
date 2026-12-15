@@ -5,13 +5,13 @@ import uk.gov.hmrc.versioning.SbtGitVersioning.autoImport.majorVersion
 
 lazy val appName: String = "ctc-guarantee-balance-frontend"
 
-ThisBuild / majorVersion := 0
-ThisBuild / scalaVersion := "3.5.0"
+ThisBuild / majorVersion      := 0
+ThisBuild / scalaVersion      := "3.5.0"
 ThisBuild / scalafmtOnCompile := true
 
 lazy val microservice = (project in file("."))
-  .enablePlugins(PlayScala,  SbtDistributablesPlugin)
-  .disablePlugins(JUnitXmlReportPlugin) //Required to prevent https://github.com/scalatest/scalatest/issues/1427
+  .enablePlugins(PlayScala, SbtDistributablesPlugin)
+  .disablePlugins(JUnitXmlReportPlugin) // Required to prevent https://github.com/scalatest/scalatest/issues/1427
   .settings(
     name := appName,
     RoutesKeys.routesImport ++= Seq("models._", "models.OptionBinder._", "models.Referral._"),
@@ -40,8 +40,8 @@ lazy val microservice = (project in file("."))
       "viewModels.audit.AuditConstants.*"
     ).mkString(";"),
     ScoverageKeys.coverageMinimumStmtTotal := 90,
-    ScoverageKeys.coverageFailOnMinimum := true,
-    ScoverageKeys.coverageHighlighting  := true,
+    ScoverageKeys.coverageFailOnMinimum    := true,
+    ScoverageKeys.coverageHighlighting     := true,
     scalacOptions ++= Seq(
       "-feature",
       "-Wconf:src=routes/.*:s",
@@ -49,8 +49,8 @@ lazy val microservice = (project in file("."))
       "-Wconf:msg=Flag .* set repeatedly:s"
     ),
     libraryDependencies ++= AppDependencies(),
-    retrieveManaged := true,
-    Assets / pipelineStages := Seq(digest),
+    retrieveManaged           := true,
+    Assets / pipelineStages   := Seq(digest),
     ThisBuild / useSuperShell := false
   )
 
