@@ -27,4 +27,5 @@ class TestOnlyInputFormProvider @Inject() extends Mappings {
     Form(
       "value" -> text()
     )
+
 }

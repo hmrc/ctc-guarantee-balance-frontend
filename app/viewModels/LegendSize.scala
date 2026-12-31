@@ -26,9 +26,9 @@ sealed abstract class LegendSize(val className: String) {
 
 object LegendSize {
   case object XL extends LegendSize("govuk-fieldset__legend--xl")
-  case object L extends LegendSize("govuk-fieldset__legend--l")
-  case object M extends LegendSize("govuk-fieldset__legend--m")
-  case object S extends LegendSize("govuk-fieldset__legend--s")
+  case object L  extends LegendSize("govuk-fieldset__legend--l")
+  case object M  extends LegendSize("govuk-fieldset__legend--m")
+  case object S  extends LegendSize("govuk-fieldset__legend--s")
 
   implicit def sizeToOptionString(size: LegendSize): Option[String] = Some(size.toString)
   implicit def sizeToString(size: LegendSize): String               = size.toString

@@ -30,58 +30,54 @@ trait SummaryListViewBehaviours extends ViewBehaviours {
 
       val renderedLists = doc.getElementsByClass("govuk-summary-list").toList
 
-      summaryLists.zipWithIndex.foreach {
-        case (summaryList, listIndex) =>
-          val renderedList = renderedLists(listIndex)
+      summaryLists.zipWithIndex.foreach { case (summaryList, listIndex) =>
+        val renderedList = renderedLists(listIndex)
 
-          s"list ${listIndex + 1}" - {
+        s"list ${listIndex + 1}" - {
 
-            val renderedRows = renderedList.getElementsByClass("govuk-summary-list__row").toList
+          val renderedRows = renderedList.getElementsByClass("govuk-summary-list__row").toList
 
-            summaryList.rows.zipWithIndex.foreach {
-              case (row, rowIndex) =>
-                val renderedRow = renderedRows(rowIndex)
-                s"row ${rowIndex + 1}" - {
+          summaryList.rows.zipWithIndex.foreach { case (row, rowIndex) =>
+            val renderedRow = renderedRows(rowIndex)
+            s"row ${rowIndex + 1}" - {
 
-                  "must contain a key" in {
-                    val key = renderedRow.getElementsByClass("govuk-summary-list__key").text()
-                    Text(key) mustEqual row.key.content
+              "must contain a key" in {
+                val key = renderedRow.getElementsByClass("govuk-summary-list__key").text()
+                Text(key) mustEqual row.key.content
+              }
+
+              "must contain a value" in {
+                val value = renderedRow.getElementsByClass("govuk-summary-list__value").text()
+                Text(value) mustEqual row.value.content
+              }
+
+              row.actions match {
+                case None =>
+                  "must not render any actions" in
+                    assert(renderedRow.getElementsByClass("govuk-summary-list__actions").isEmpty)
+                case Some(value) =>
+                  val actions = renderedRow
+                    .getElementsByClass("govuk-summary-list__actions")
+                    .first()
+                    .getElementsByClass("govuk-link")
+
+                  value.items.zipWithIndex.foreach { case (item, itemIndex) =>
+                    s"must contain action ${itemIndex + 1}" in
+                      assertElementExists(
+                        actions,
+                        element =>
+                          element.attr("href") == item.href && (item.visuallyHiddenText match {
+                            case Some(value) => element.getElementsByClass("govuk-visually-hidden").text() == value
+                            case None        => Text(element.text()) == item.content
+                          })
+                      )
                   }
-
-                  "must contain a value" in {
-                    val value = renderedRow.getElementsByClass("govuk-summary-list__value").text()
-                    Text(value) mustEqual row.value.content
-                  }
-
-                  row.actions match {
-                    case None =>
-                      "must not render any actions" in {
-                        assert(renderedRow.getElementsByClass("govuk-summary-list__actions").isEmpty)
-                      }
-                    case Some(value) =>
-                      val actions = renderedRow
-                        .getElementsByClass("govuk-summary-list__actions")
-                        .first()
-                        .getElementsByClass("govuk-link")
-
-                      value.items.zipWithIndex.foreach {
-                        case (item, itemIndex) =>
-                          s"must contain action ${itemIndex + 1}" in {
-                            assertElementExists(
-                              actions,
-                              element =>
-                                element.attr("href") == item.href && (item.visuallyHiddenText match {
-                                  case Some(value) => element.getElementsByClass("govuk-visually-hidden").text() == value
-                                  case None        => Text(element.text()) == item.content
-                                })
-                            )
-                          }
-                      }
-                  }
-                }
+              }
             }
           }
+        }
       }
     }
   // scalastyle:on method.length
+
 }

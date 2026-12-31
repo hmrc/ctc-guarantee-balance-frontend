@@ -22,16 +22,17 @@ import play.api.libs.json.{Json, Reads}
 import java.time.Instant
 
 case class PendingBalanceRequest(
-  balanceId: BalanceId,
-  taxIdentifier: TaxIdentifier,
-  guaranteeReference: GuaranteeReference,
-  requestedAt: Instant,
-  completedAt: Option[Instant],
-  response: Option[BalanceRequestResponse]
+    balanceId: BalanceId,
+    taxIdentifier: TaxIdentifier,
+    guaranteeReference: GuaranteeReference,
+    requestedAt: Instant,
+    completedAt: Option[Instant],
+    response: Option[BalanceRequestResponse]
 )
 
 object PendingBalanceRequest {
 
   implicit val pendingBalanceRequestFormat: Reads[PendingBalanceRequest] =
     Json.reads[PendingBalanceRequest]
+
 }

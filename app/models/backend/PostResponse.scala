@@ -26,9 +26,9 @@ case class PostBalanceRequestSuccessResponse(response: BalanceRequestSuccess) ex
 case class PostBalanceRequestPendingResponse(balanceId: BalanceId) extends PostResponse
 
 case class PostBalanceRequestFunctionalErrorResponse(
-  code: String,
-  message: String,
-  response: BalanceRequestFunctionalError
+    code: String,
+    message: String,
+    response: BalanceRequestFunctionalError
 ) extends PostResponse
 
 case class GetBalanceRequestResponse(request: PendingBalanceRequest) extends PostResponse

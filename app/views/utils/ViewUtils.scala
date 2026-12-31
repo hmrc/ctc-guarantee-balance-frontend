@@ -40,11 +40,14 @@ object ViewUtils {
       }
 
     def withLabel(label: String, labelIsVisible: Boolean = true): Radios = {
-      val labelClass = if (labelIsVisible) "govuk-fieldset__legend--m" else "govuk-visually-hidden govuk-!-display-inline"
+      val labelClass =
+        if (labelIsVisible) "govuk-fieldset__legend--m" else "govuk-visually-hidden govuk-!-display-inline"
       radios.copy(
-        fieldset = Some(Fieldset(legend = Some(Legend(content = Text(label), classes = labelClass, isPageHeading = false))))
+        fieldset =
+          Some(Fieldset(legend = Some(Legend(content = Text(label), classes = labelClass, isPageHeading = false))))
       )
     }
+
   }
 
   implicit class TextAreaImplicits(textArea: Textarea)(implicit messages: Messages) extends RichTextareaSupport {
@@ -54,15 +57,18 @@ object ViewUtils {
         case Some(value) => textArea.withHeadingAndSectionCaption(Text(heading), Text(value))
         case None        => textArea.withHeading(Text(heading))
       }
+
   }
 
-  implicit class CharacterCountImplicits(characterCount: CharacterCount)(implicit messages: Messages) extends RichCharacterCountSupport {
+  implicit class CharacterCountImplicits(characterCount: CharacterCount)(implicit messages: Messages)
+      extends RichCharacterCountSupport {
 
     def withHeadingAndCaption(heading: String, caption: Option[String]): CharacterCount =
       caption match {
         case Some(value) => characterCount.withHeadingAndSectionCaption(Text(heading), Text(value))
         case None        => characterCount.withHeading(Text(heading))
       }
+
   }
 
 }

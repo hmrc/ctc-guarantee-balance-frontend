@@ -45,20 +45,20 @@ object Referral extends Enumerable.Implicits {
   implicit def enumerable[T <: Referral]: Enumerable[T] =
     Enumerable(
       values.toSeq
-        .map(
-          v => v.toString -> v.asInstanceOf[T]
-        )*
+        .map(v => v.toString -> v.asInstanceOf[T])*
     )
 
-  implicit def queryStringBinder(implicit stringBinder: QueryStringBindable[String]): QueryStringBindable[Referral] = new QueryStringBindable[Referral] {
+  implicit def queryStringBinder(implicit stringBinder: QueryStringBindable[String]): QueryStringBindable[Referral] =
+    new QueryStringBindable[Referral] {
 
-    override def bind(key: String, params: Map[String, Seq[String]]): Option[Either[String, Referral]] =
-      stringBinder.bind(key, params) match {
-        case Some(Right(referral)) =>
-          Some(Referral(referral.toLowerCase))
-        case _ => None
-      }
+      override def bind(key: String, params: Map[String, Seq[String]]): Option[Either[String, Referral]] =
+        stringBinder.bind(key, params) match {
+          case Some(Right(referral)) =>
+            Some(Referral(referral.toLowerCase))
+          case _ => None
+        }
 
-    override def unbind(key: String, Referral: Referral): String = stringBinder.unbind(key, Referral.toString)
-  }
+      override def unbind(key: String, Referral: Referral): String = stringBinder.unbind(key, Referral.toString)
+    }
+
 }

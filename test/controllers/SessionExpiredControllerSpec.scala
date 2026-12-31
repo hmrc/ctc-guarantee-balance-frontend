@@ -45,4 +45,5 @@ class SessionExpiredControllerSpec extends SpecBase with AppWithDefaultMockFixtu
         s"http://localhost:9949/auth-login-stub/gg-sign-in?continue=http%3A%2F%2Flocalhost%3A9462%2Fcheck-transit-guarantee-balance"
     }
   }
+
 }

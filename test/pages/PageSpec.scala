@@ -32,4 +32,5 @@ class PageSpec extends SpecBase {
       }
     }
   }
+
 }

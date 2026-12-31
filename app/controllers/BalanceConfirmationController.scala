@@ -32,29 +32,28 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class BalanceConfirmationController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  actions: Actions,
-  getMandatoryPage: SpecificDataRequiredActionProvider,
-  val controllerComponents: MessagesControllerComponents,
-  appConfig: FrontendAppConfig,
-  referralService: ReferralService,
-  view: BalanceConfirmationView,
-  dateTimeService: DateTimeService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    actions: Actions,
+    getMandatoryPage: SpecificDataRequiredActionProvider,
+    val controllerComponents: MessagesControllerComponents,
+    appConfig: FrontendAppConfig,
+    referralService: ReferralService,
+    view: BalanceConfirmationView,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
 
-  def onPageLoad: Action[AnyContent] = actions.requireData.andThen(getMandatoryPage(BalancePage)) {
-    implicit request =>
-      Ok(
-        view(
-          balance = request.arg,
-          timestamp = Timestamp(dateTimeService.currentDateTime),
-          referral = referralService.getReferralFromSession
-        )
+  def onPageLoad: Action[AnyContent] = actions.requireData.andThen(getMandatoryPage(BalancePage)) { implicit request =>
+    Ok(
+      view(
+        balance = request.arg,
+        timestamp = Timestamp(dateTimeService.currentDateTime),
+        referral = referralService.getReferralFromSession
       )
+    )
   }
 
   def checkAnotherGuaranteeBalance: Action[AnyContent] =
@@ -64,10 +63,7 @@ class BalanceConfirmationController @Inject() (
     clearUserAnswersAndRedirect(appConfig.manageTransitMovementsUrl)
 
   private def clearUserAnswersAndRedirect(url: String): Action[AnyContent] = actions.requireData.async {
-    implicit request =>
-      sessionRepository.set(request.userAnswers.clear) map {
-        _ =>
-          Redirect(url)
-      }
+    implicit request => sessionRepository.set(request.userAnswers.clear).map(_ => Redirect(url))
   }
+
 }

@@ -30,16 +30,16 @@ class CheckYourAnswersViewSpec extends CheckYourAnswersViewBehaviours {
   override def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable =
     injector.instanceOf[CheckYourAnswersView].apply(sections)(fakeRequest, messages)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithCheckYourAnswers()
+  behave.like(pageWithCheckYourAnswers())
 
-  behave like pageWithFormAction(controllers.routes.CheckYourAnswersController.onSubmit().url)
+  behave.like(pageWithFormAction(controllers.routes.CheckYourAnswersController.onSubmit().url))
 
-  behave like pageWithContinueButton("Continue")
+  behave.like(pageWithContinueButton("Continue"))
 
 }

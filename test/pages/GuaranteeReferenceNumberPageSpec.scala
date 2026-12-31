@@ -58,4 +58,5 @@ class GuaranteeReferenceNumberPageSpec extends PageBehaviours {
       }
     }
   }
+
 }

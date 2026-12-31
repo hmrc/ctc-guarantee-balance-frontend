@@ -29,22 +29,20 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class TryAgainController @Inject() (
-  balanceService: GuaranteeBalanceService,
-  val controllerComponents: MessagesControllerComponents,
-  responseHandler: GuaranteeBalanceResponseHandler,
-  actions: Actions,
-  view: TryAgainView
+    balanceService: GuaranteeBalanceService,
+    val controllerComponents: MessagesControllerComponents,
+    responseHandler: GuaranteeBalanceResponseHandler,
+    actions: Actions,
+    view: TryAgainView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = actions.requireData {
-    implicit request =>
-      Ok(view(request.userAnswers.get(BalanceIdPage).map(_.value)))
+  def onPageLoad(): Action[AnyContent] =
+    actions.requireData(implicit request => Ok(view(request.userAnswers.get(BalanceIdPage).map(_.value))))
+
+  def onSubmit(): Action[AnyContent] = actions.requireData.async { implicit request =>
+    balanceService.submitBalanceRequest().flatMap(responseHandler.processResponse(_))
   }
 
-  def onSubmit(): Action[AnyContent] = actions.requireData.async {
-    implicit request =>
-      balanceService.submitBalanceRequest().flatMap(responseHandler.processResponse(_))
-  }
 }

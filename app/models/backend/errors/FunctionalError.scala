@@ -20,13 +20,14 @@ import models.values.ErrorType
 import play.api.libs.json.{Json, OFormat}
 
 case class FunctionalError(
-  errorType: ErrorType,
-  errorPointer: String,
-  errorReason: Option[String]
+    errorType: ErrorType,
+    errorPointer: String,
+    errorReason: Option[String]
 )
 
 object FunctionalError {
 
   implicit lazy val functionalErrorFormat: OFormat[FunctionalError] =
     Json.format[FunctionalError]
+
 }

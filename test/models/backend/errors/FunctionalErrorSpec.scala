@@ -24,12 +24,12 @@ class FunctionalErrorSpec extends SpecBase {
 
   "deserialize from JSON" in {
     val json = Json.parse("""
-        |{
-        |  "errorType" : 14,
-        |  "errorPointer" : "GRR(1).GQY(1).Query identifier",
-        |  "errorReason" : "R261"
-        |}
-        |""".stripMargin)
+                            |{
+                            |  "errorType" : 14,
+                            |  "errorPointer" : "GRR(1).GQY(1).Query identifier",
+                            |  "errorReason" : "R261"
+                            |}
+                            |""".stripMargin)
 
     val expectedResult = FunctionalError(
       errorType = ErrorType(14: Int),
@@ -41,4 +41,5 @@ class FunctionalErrorSpec extends SpecBase {
 
     result.get.mustEqual(expectedResult)
   }
+
 }

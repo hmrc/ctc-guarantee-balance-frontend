@@ -56,25 +56,18 @@ class BalanceIdSpec extends SpecBase {
 
   "pathBinder" - {
 
-    "must bind a UUID" in {
-      forAll(arbitrary[UUID]) {
-        uuid =>
-          BalanceId.pathBinder.bind(balanceIdKey, uuid.toString).value mustEqual BalanceId(uuid)
+    "must bind a UUID" in
+      forAll(arbitrary[UUID]) { uuid =>
+        BalanceId.pathBinder.bind(balanceIdKey, uuid.toString).value mustEqual BalanceId(uuid)
       }
-    }
 
-    "must fail to bind a non-UUID" in {
-      forAll(arbitrary[String]) {
-        notAUuid =>
-          BalanceId.pathBinder.bind(balanceIdKey, notAUuid).isLeft mustEqual true
-      }
-    }
+    "must fail to bind a non-UUID" in
+      forAll(arbitrary[String])(notAUuid => BalanceId.pathBinder.bind(balanceIdKey, notAUuid).isLeft mustEqual true)
 
-    "must unbind a UUID" in {
-      forAll(arbitrary[UUID]) {
-        uuid =>
-          BalanceId.pathBinder.unbind(balanceIdKey, BalanceId(uuid)) mustEqual uuid.toString
+    "must unbind a UUID" in
+      forAll(arbitrary[UUID]) { uuid =>
+        BalanceId.pathBinder.unbind(balanceIdKey, BalanceId(uuid)) mustEqual uuid.toString
       }
-    }
   }
+
 }

@@ -22,7 +22,8 @@ import pages._
 import play.api.i18n.Messages
 import uk.gov.hmrc.govukfrontend.views.viewmodels.summarylist.SummaryListRow
 
-class CheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages) extends AnswersHelper(userAnswers) {
+class CheckYourAnswersHelper(userAnswers: UserAnswers, mode: Mode)(implicit messages: Messages)
+    extends AnswersHelper(userAnswers) {
 
   def guaranteeReferenceNumber: Option[SummaryListRow] =
     getAnswerAndBuildRow[String](

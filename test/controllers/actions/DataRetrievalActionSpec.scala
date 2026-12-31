@@ -37,15 +37,12 @@ class DataRetrievalActionSpec extends SpecBase {
       "must set userAnswers to 'None' in the request" in {
 
         val sessionRepository = mock[SessionRepository]
-        when(sessionRepository.get("id")) `thenReturn` Future(None)
+        when(sessionRepository.get("id")).`thenReturn`(Future(None))
         val action = new Harness(sessionRepository)
 
         val futureResult = action.callTransform(new IdentifierRequest(fakeRequest, "id"))
 
-        whenReady(futureResult) {
-          result =>
-            result.userAnswers.isEmpty mustEqual true
-        }
+        whenReady(futureResult)(result => result.userAnswers.isEmpty mustEqual true)
       }
     }
 
@@ -55,16 +52,14 @@ class DataRetrievalActionSpec extends SpecBase {
 
         val id                = "id"
         val sessionRepository = mock[SessionRepository]
-        when(sessionRepository.get(id)) `thenReturn` Future(Some(emptyUserAnswers.copy(id = id)))
+        when(sessionRepository.get(id)).`thenReturn`(Future(Some(emptyUserAnswers.copy(id = id))))
         val action = new Harness(sessionRepository)
 
         val futureResult = action.callTransform(IdentifierRequest(fakeRequest, id))
 
-        whenReady(futureResult) {
-          result =>
-            result.userAnswers.isDefined mustEqual true
-        }
+        whenReady(futureResult)(result => result.userAnswers.isDefined mustEqual true)
       }
     }
   }
+
 }

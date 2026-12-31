@@ -26,6 +26,7 @@ class FakeDataRetrievalAction(userAnswers: Option[UserAnswers]) extends DataRetr
   override protected def transform[A](request: IdentifierRequest[A]): Future[OptionalDataRequest[A]] =
     Future(OptionalDataRequest(request.request, request.internalId, userAnswers))
 
-  implicit override protected val executionContext: ExecutionContext =
+  override protected implicit val executionContext: ExecutionContext =
     scala.concurrent.ExecutionContext.Implicits.global
+
 }

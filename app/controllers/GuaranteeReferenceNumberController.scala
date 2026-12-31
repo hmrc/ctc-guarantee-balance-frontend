@@ -31,40 +31,39 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GuaranteeReferenceNumberController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  navigator: Navigator,
-  actions: Actions,
-  formProvider: GuaranteeReferenceNumberFormProvider,
-  val controllerComponents: MessagesControllerComponents,
-  view: GuaranteeReferenceNumberView
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    navigator: Navigator,
+    actions: Actions,
+    formProvider: GuaranteeReferenceNumberFormProvider,
+    val controllerComponents: MessagesControllerComponents,
+    view: GuaranteeReferenceNumberView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider()
 
-  def onPageLoad(mode: Mode): Action[AnyContent] = actions.requireData {
-    implicit request =>
-      val preparedForm = request.userAnswers.get(GuaranteeReferenceNumberPage) match {
-        case None        => form
-        case Some(value) => form.fill(value)
-      }
+  def onPageLoad(mode: Mode): Action[AnyContent] = actions.requireData { implicit request =>
+    val preparedForm = request.userAnswers.get(GuaranteeReferenceNumberPage) match {
+      case None        => form
+      case Some(value) => form.fill(value)
+    }
 
-      Ok(view(preparedForm, mode))
+    Ok(view(preparedForm, mode))
   }
 
-  def onSubmit(mode: Mode): Action[AnyContent] = actions.requireData.async {
-    implicit request =>
-      form
-        .bindFromRequest()
-        .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors, mode))),
-          value =>
-            for {
-              updatedAnswers <- Future.fromTry(request.userAnswers.set(GuaranteeReferenceNumberPage, value))
-              _              <- sessionRepository.set(updatedAnswers)
-            } yield Redirect(navigator.nextPage(GuaranteeReferenceNumberPage, mode, updatedAnswers))
-        )
+  def onSubmit(mode: Mode): Action[AnyContent] = actions.requireData.async { implicit request =>
+    form
+      .bindFromRequest()
+      .fold(
+        formWithErrors => Future.successful(BadRequest(view(formWithErrors, mode))),
+        value =>
+          for {
+            updatedAnswers <- Future.fromTry(request.userAnswers.set(GuaranteeReferenceNumberPage, value))
+            _              <- sessionRepository.set(updatedAnswers)
+          } yield Redirect(navigator.nextPage(GuaranteeReferenceNumberPage, mode, updatedAnswers))
+      )
   }
+
 }

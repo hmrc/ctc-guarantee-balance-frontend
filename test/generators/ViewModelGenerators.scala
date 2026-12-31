@@ -99,4 +99,5 @@ trait ViewModelGenerators {
       message <- nonEmptyString
     } yield FormError(key, message)
   }
+
 }

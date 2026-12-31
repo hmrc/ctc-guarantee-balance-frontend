@@ -25,7 +25,7 @@ import viewModels.CheckYourAnswersViewModel.CheckYourAnswersViewModelProvider
 
 class CheckYourAnswersViewModelSpec extends SpecBase {
 
-  implicit private val messages: Messages = stubMessagesApi().preferred(fakeRequest)
+  private implicit val messages: Messages = stubMessagesApi().preferred(fakeRequest)
 
   val viewModelProvider: CheckYourAnswersViewModelProvider = new CheckYourAnswersViewModelProvider()
 
@@ -61,23 +61,21 @@ class CheckYourAnswersViewModelSpec extends SpecBase {
       result.section.rows.size mustEqual 2
     }
 
-    Seq(grn, code).zipWithIndex.foreach {
-      case (value, index) =>
-        s"when row ${index + 1}" - {
-          val row = result.section.rows(index)
+    Seq(grn, code).zipWithIndex.foreach { case (value, index) =>
+      s"when row ${index + 1}" - {
+        val row = result.section.rows(index)
 
-          "must correspond to the correct value" in {
-            row.value.content mustEqual Text(value)
-          }
-
-          "must have 1 action" in {
-            row.actions.size mustEqual 1
-          }
-
-          "must be using CheckMode" in {
-            row.actions.get.items.foreach(_.href must include("change"))
-          }
+        "must correspond to the correct value" in {
+          row.value.content mustEqual Text(value)
         }
+
+        "must have 1 action" in {
+          row.actions.size mustEqual 1
+        }
+
+        "must be using CheckMode" in
+          row.actions.get.items.foreach(_.href must include("change"))
+      }
     }
   }
 

@@ -40,49 +40,47 @@ class StartControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
       def startRoute(referral: Option[Referral]): String = routes.StartController.start(referral).url
 
       "must create new user answers and redirect to the next page" - {
-        "when referral defined" in {
+        "when referral defined" in
+          forAll(arbitrary[Option[UserAnswers]], arbitrary[Referral]) { (userAnswers, referral) =>
+            beforeEach()
 
-          forAll(arbitrary[Option[UserAnswers]], arbitrary[Referral]) {
-            (userAnswers, referral) =>
-              beforeEach()
+            val time = Instant.now()
+            setExistingUserAnswers(userAnswers.map(_.copy(lastUpdated = time)))
+            val request = FakeRequest(GET, startRoute(Some(referral)))
+            val result  = route(app, request).value
 
-              val time = Instant.now()
-              setExistingUserAnswers(userAnswers.map(_.copy(lastUpdated = time)))
-              val request = FakeRequest(GET, startRoute(Some(referral)))
-              val result  = route(app, request).value
+            status(result) mustEqual SEE_OTHER
+            redirectLocation(result).value mustEqual routes.GuaranteeReferenceNumberController
+              .onPageLoad(NormalMode)
+              .url
+            result.map(_.session(request).get(Referral.key).get mustEqual referral.toString)
 
-              status(result) mustEqual SEE_OTHER
-              redirectLocation(result).value mustEqual routes.GuaranteeReferenceNumberController.onPageLoad(NormalMode).url
-              result.map(_.session(request).get(Referral.key).get mustEqual referral.toString)
+            val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+            verify(mockSessionRepository).set(uaCaptor.capture)
 
-              val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-              verify(mockSessionRepository).set(uaCaptor.capture)
-
-              uaCaptor.getValue.lastUpdated.isAfter(time) mustEqual true // check that new user answers have been created
+            uaCaptor.getValue.lastUpdated.isAfter(time) mustEqual true // check that new user answers have been created
           }
-        }
 
-        "when referral not defined" in {
+        "when referral not defined" in
+          forAll(arbitrary[Option[UserAnswers]]) { userAnswers =>
+            beforeEach()
 
-          forAll(arbitrary[Option[UserAnswers]]) {
-            userAnswers =>
-              beforeEach()
+            val time = Instant.now()
+            setExistingUserAnswers(userAnswers.map(_.copy(lastUpdated = time)))
+            val request = FakeRequest(GET, startRoute(None))
+            val result  = route(app, request).value
 
-              val time = Instant.now()
-              setExistingUserAnswers(userAnswers.map(_.copy(lastUpdated = time)))
-              val request = FakeRequest(GET, startRoute(None))
-              val result  = route(app, request).value
+            status(result) mustEqual SEE_OTHER
+            redirectLocation(result).value mustEqual routes.GuaranteeReferenceNumberController
+              .onPageLoad(NormalMode)
+              .url
+            result.map(_.session(request).get(Referral.key) mustNot be(defined))
 
-              status(result) mustEqual SEE_OTHER
-              redirectLocation(result).value mustEqual routes.GuaranteeReferenceNumberController.onPageLoad(NormalMode).url
-              result.map(_.session(request).get(Referral.key) mustNot be(defined))
+            val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
+            verify(mockSessionRepository).set(uaCaptor.capture)
 
-              val uaCaptor: ArgumentCaptor[UserAnswers] = ArgumentCaptor.forClass(classOf[UserAnswers])
-              verify(mockSessionRepository).set(uaCaptor.capture)
-
-              uaCaptor.getValue.lastUpdated.isAfter(time) mustEqual true // check that new user answers have been created
+            uaCaptor.getValue.lastUpdated.isAfter(time) mustEqual true // check that new user answers have been created
           }
-        }
       }
     }
 
@@ -115,4 +113,5 @@ class StartControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
       }
     }
   }
+
 }

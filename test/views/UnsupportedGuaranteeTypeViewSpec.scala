@@ -27,29 +27,34 @@ class UnsupportedGuaranteeTypeViewSpec extends ViewBehaviours {
 
   override val prefix: String = "unsupportedGuaranteeType"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "We can only get the balance for:")
+  behave.like(pageWithContent("p", "We can only get the balance for:"))
 
-  behave like pageWithList(
-    "govuk-list--bullet",
-    "comprehensive guarantee",
-    "guarantee waiver",
-    "individual guarantee with multiple usage"
+  behave.like(
+    pageWithList(
+      "govuk-list--bullet",
+      "comprehensive guarantee",
+      "guarantee waiver",
+      "individual guarantee with multiple usage"
+    )
   )
 
-  behave like pageWithPartialContent("p", "You can")
+  behave.like(pageWithPartialContent("p", "You can"))
 
-  behave like pageWithLink(
-    "checkDetails-link",
-    "change the reference of the guarantee you are checking",
-    controllers.routes.CheckYourAnswersController.onPageLoad().url
+  behave.like(
+    pageWithLink(
+      "checkDetails-link",
+      "change the reference of the guarantee you are checking",
+      controllers.routes.CheckYourAnswersController.onPageLoad().url
+    )
   )
-  behave like pageWithPartialContent("p", "or you can start again.")
 
-  behave like pageWithSubmitButton("Start again")
+  behave.like(pageWithPartialContent("p", "or you can start again."))
+
+  behave.like(pageWithSubmitButton("Start again"))
 }

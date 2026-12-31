@@ -73,9 +73,9 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
   private val functionalError      = FunctionalError(ErrorType(1), "", None)
   private val balanceErrorResponse = Right(BalanceRequestFunctionalError(NonEmptyList(functionalError, Nil)))
 
-  implicit private val hc: HeaderCarrier = HeaderCarrier(Some(Authorization("BearerToken")))
+  private implicit val hc: HeaderCarrier = HeaderCarrier(Some(Authorization("BearerToken")))
 
-  implicit private val request: DataRequest[?] = DataRequest(fakeRequest, "eoriNumber", baseAnswers)
+  private implicit val request: DataRequest[?] = DataRequest(fakeRequest, "eoriNumber", baseAnswers)
 
   private lazy val mockSessionRepository: SessionRepository = mock[SessionRepository]
   private lazy val mockAuditService: AuditService           = mock[AuditService]
@@ -110,7 +110,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
 
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.DetailsDontMatchController.onPageLoad().url
-      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
       verify(mockSessionRepository, times(1)).set(any())
@@ -125,7 +126,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
 
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.DetailsDontMatchController.onPageLoad().url
-      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
       verify(mockSessionRepository, times(1)).set(any())
@@ -140,7 +142,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
 
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.DetailsDontMatchController.onPageLoad().url
-      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
       verify(mockSessionRepository, times(1)).set(any())
@@ -155,7 +158,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
 
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.DetailsDontMatchController.onPageLoad().url
-      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
       verify(mockSessionRepository, times(1)).set(any())
@@ -170,7 +174,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
 
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.DetailsDontMatchController.onPageLoad().url
-      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
       verify(mockSessionRepository, times(1)).set(any())
@@ -211,7 +216,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.BalanceConfirmationController.onPageLoad().url
 
-      val auditCaptor: ArgumentCaptor[SuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[SuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[SuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[SuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
 
@@ -256,7 +262,8 @@ class GuaranteeBalanceResponseHandlerSpec extends SpecBase with BeforeAndAfterEa
       status(result) mustEqual SEE_OTHER
       redirectLocation(result).value mustEqual controllers.routes.TryAgainController.onPageLoad().url
 
-      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] = ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
+      val auditCaptor: ArgumentCaptor[UnsuccessfulBalanceAuditModel] =
+        ArgumentCaptor.forClass(classOf[UnsuccessfulBalanceAuditModel])
 
       verify(mockAuditService, times(1)).audit(auditCaptor.capture())(any(), any(), any())
       verify(mockSessionRepository, times(1)).set(any())

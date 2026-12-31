@@ -22,14 +22,15 @@ import play.api.mvc.{ActionBuilder, AnyContent}
 import javax.inject.Inject
 
 class Actions @Inject() (
-  identifierAction: IdentifierAction,
-  dataRetrievalAction: DataRetrievalAction,
-  dataRequiredAction: DataRequiredAction
+    identifierAction: IdentifierAction,
+    dataRetrievalAction: DataRetrievalAction,
+    dataRequiredAction: DataRequiredAction
 ) {
 
   def getData: ActionBuilder[OptionalDataRequest, AnyContent] =
-    identifierAction andThen dataRetrievalAction
+    identifierAction.andThen(dataRetrievalAction)
 
   def requireData: ActionBuilder[DataRequest, AnyContent] =
-    getData andThen dataRequiredAction
+    getData.andThen(dataRequiredAction)
+
 }

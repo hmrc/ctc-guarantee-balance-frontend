@@ -28,11 +28,11 @@ private[utils] class SummaryListRowHelper(implicit messages: Messages) {
   protected def formatAsPassword(answer: String): Content = ("•" * answer.length).toText
 
   protected def buildRow(
-    prefix: String,
-    answer: Content,
-    id: Option[String],
-    call: Call,
-    args: Any*
+      prefix: String,
+      answer: Content,
+      id: Option[String],
+      call: Call,
+      args: Any*
   ): SummaryListRow =
     buildSimpleRow(
       prefix = prefix,
@@ -44,12 +44,12 @@ private[utils] class SummaryListRowHelper(implicit messages: Messages) {
     )
 
   protected def buildSimpleRow(
-    prefix: String,
-    label: Content,
-    answer: Content,
-    id: Option[String],
-    call: Call,
-    args: Any*
+      prefix: String,
+      label: Content,
+      answer: Content,
+      id: Option[String],
+      call: Call,
+      args: Any*
   ): SummaryListRow =
     SummaryListRow(
       key = Key(label),
@@ -61,9 +61,7 @@ private[utils] class SummaryListRowHelper(implicit messages: Messages) {
               content = messages("site.edit").toText,
               href = call.url,
               visuallyHiddenText = Some(messages(s"$prefix.change.hidden", args*)),
-              attributes = id.fold[Map[String, String]](Map.empty)(
-                id => Map("id" -> id)
-              )
+              attributes = id.fold[Map[String, String]](Map.empty)(id => Map("id" -> id))
             )
           )
         )

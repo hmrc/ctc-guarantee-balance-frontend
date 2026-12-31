@@ -35,52 +35,62 @@ class BalanceConfirmationViewSpec extends PanelViewBehaviours with FeedbackViewB
 
   override val prefix: String = "balanceConfirmation"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithPanel(s"$balance as of ${timestamp.date} at ${timestamp.time}")
+  behave.like(pageWithPanel(s"$balance as of ${timestamp.date} at ${timestamp.time}"))
 
-  behave like pageWithContent(doc, "p", "This is your guarantee limit minus the liability amounts for your open movements.")
+  behave.like(
+    pageWithContent(doc, "p", "This is your guarantee limit minus the liability amounts for your open movements.")
+  )
 
   "when NCTS referral" - {
     val view = injector.instanceOf[BalanceConfirmationView].apply(balance, timestamp, Some(NCTS))(fakeRequest, messages)
     val doc  = parseView(view)
 
-    behave like pageWithLink(
-      doc,
-      "check-another-guarantee-balance",
-      "Check another guarantee balance",
-      controllers.routes.BalanceConfirmationController.checkAnotherGuaranteeBalance().url
+    behave.like(
+      pageWithLink(
+        doc,
+        "check-another-guarantee-balance",
+        "Check another guarantee balance",
+        controllers.routes.BalanceConfirmationController.checkAnotherGuaranteeBalance().url
+      )
     )
 
-    behave like pageWithLink(
-      doc,
-      "manage-transit-movements",
-      "Manage your transit movements",
-      controllers.routes.BalanceConfirmationController.manageTransitMovements().url
+    behave.like(
+      pageWithLink(
+        doc,
+        "manage-transit-movements",
+        "Manage your transit movements",
+        controllers.routes.BalanceConfirmationController.manageTransitMovements().url
+      )
     )
   }
 
   "when GovUK or no referral" - {
     val referral = Gen.oneOf(Some(GovUK), None).sample.value
-    val view     = injector.instanceOf[BalanceConfirmationView].apply(balance, timestamp, referral)(fakeRequest, messages)
-    val doc      = parseView(view)
+    val view = injector.instanceOf[BalanceConfirmationView].apply(balance, timestamp, referral)(fakeRequest, messages)
+    val doc  = parseView(view)
 
-    behave like pageWithLink(
-      doc,
-      "check-another-guarantee-balance",
-      "Check another guarantee balance",
-      controllers.routes.BalanceConfirmationController.checkAnotherGuaranteeBalance().url
+    behave.like(
+      pageWithLink(
+        doc,
+        "check-another-guarantee-balance",
+        "Check another guarantee balance",
+        controllers.routes.BalanceConfirmationController.checkAnotherGuaranteeBalance().url
+      )
     )
 
-    behave like pageWithoutLink(
-      doc,
-      "manage-transit-movements"
+    behave.like(
+      pageWithoutLink(
+        doc,
+        "manage-transit-movements"
+      )
     )
   }
 
-  behave like pageWithFeedback()
+  behave.like(pageWithFeedback())
 }

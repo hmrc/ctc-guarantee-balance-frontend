@@ -28,4 +28,5 @@ object Timestamp {
     val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
     new Timestamp(dateFormatter.format(dateTime), timeFormatter.format(dateTime))
   }
+
 }

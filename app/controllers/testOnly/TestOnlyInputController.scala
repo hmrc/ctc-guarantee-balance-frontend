@@ -30,35 +30,30 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class TestOnlyInputController @Inject() (
-  override val messagesApi: MessagesApi,
-  formProvider: TestOnlyInputFormProvider,
-  sessionRepository: SessionRepository,
-  val controllerComponents: MessagesControllerComponents,
-  view: TestOnlyInputView
+    override val messagesApi: MessagesApi,
+    formProvider: TestOnlyInputFormProvider,
+    sessionRepository: SessionRepository,
+    val controllerComponents: MessagesControllerComponents,
+    view: TestOnlyInputView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
   private val form = formProvider()
 
-  def onPageLoad(): Action[AnyContent] = Action {
-    implicit request =>
-      Ok(view(form))
+  def onPageLoad(): Action[AnyContent] = Action(implicit request => Ok(view(form)))
+
+  def onSubmit(): Action[AnyContent] = Action.async { implicit request =>
+    form
+      .bindFromRequest()
+      .fold(
+        formWithErrors => Future.successful(BadRequest(view(formWithErrors))),
+        value => {
+          val data        = Json.obj("testOnlyInput" -> value)
+          val userAnswers = UserAnswers(id = "test-only", data = data, lastUpdated = Instant.now())
+          sessionRepository.set(userAnswers).map(_ => Redirect(routes.TestOnlyInputController.onPageLoad()))
+        }
+      )
   }
 
-  def onSubmit(): Action[AnyContent] = Action.async {
-    implicit request =>
-      form
-        .bindFromRequest()
-        .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors))),
-          value => {
-            val data        = Json.obj("testOnlyInput" -> value)
-            val userAnswers = UserAnswers(id = "test-only", data = data, lastUpdated = Instant.now())
-            sessionRepository.set(userAnswers).map {
-              _ => Redirect(routes.TestOnlyInputController.onPageLoad())
-            }
-          }
-        )
-  }
 }

@@ -128,4 +128,5 @@ class AccessCodeControllerSpec extends SpecBase with AppWithDefaultMockFixtures 
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

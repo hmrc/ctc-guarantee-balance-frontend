@@ -31,13 +31,16 @@ import scala.concurrent.duration.*
 import scala.concurrent.{ExecutionContext, Future}
 
 class GuaranteeBalanceService @Inject() (
-  connector: GuaranteeBalanceConnector,
-  val mongoLockRepository: MongoLockRepository,
-  val config: FrontendAppConfig
+    connector: GuaranteeBalanceConnector,
+    val mongoLockRepository: MongoLockRepository,
+    val config: FrontendAppConfig
 )(implicit ec: ExecutionContext)
     extends Logging {
 
-  def submitBalanceRequest()(implicit hc: HeaderCarrier, request: DataRequest[?]): Future[Either[HttpResponse, BalanceRequestResponse]] = {
+  def submitBalanceRequest()(
+      implicit hc: HeaderCarrier,
+      request: DataRequest[?]
+  ): Future[Either[HttpResponse, BalanceRequestResponse]] = {
     logger.info("[GuaranteeBalanceService][submitBalanceRequest] submit balance request")
     (for {
       guaranteeReferenceNumber <- request.userAnswers.get(GuaranteeReferenceNumberPage)
@@ -71,4 +74,5 @@ class GuaranteeBalanceService @Inject() (
     val duration = config.rateLimitDuration.seconds
     mongoLockRepository.takeLock(lockId, internalId, duration)
   }
+
 }

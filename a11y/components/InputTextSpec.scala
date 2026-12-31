@@ -123,4 +123,5 @@ class InputTextSpec extends A11ySpecBase {
       }
     }
   }
+
 }

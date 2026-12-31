@@ -59,12 +59,12 @@ class DataRequiredActionSpec extends SpecBase {
 
         val result = Harness.callRefine(OptionalDataRequest(fakeRequest, "id", Some(userAnswers)))
 
-        whenReady(result) {
-          result =>
-            result.value.userAnswers mustEqual userAnswers
-            result.value.internalId mustEqual "id"
+        whenReady(result) { result =>
+          result.value.userAnswers mustEqual userAnswers
+          result.value.internalId mustEqual "id"
         }
       }
     }
   }
+
 }

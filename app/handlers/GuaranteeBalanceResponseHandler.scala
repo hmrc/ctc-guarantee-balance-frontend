@@ -35,18 +35,17 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class GuaranteeBalanceResponseHandler @Inject() (
-  val sessionRepository: SessionRepository,
-  val auditService: AuditService,
-  val errorHandler: ErrorHandler
+    val sessionRepository: SessionRepository,
+    val auditService: AuditService,
+    val errorHandler: ErrorHandler
 )(implicit val ec: ExecutionContext)
     extends Logging {
 
   private def detailsDoNotMatch: Call = controllers.routes.DetailsDontMatchController.onPageLoad()
 
-  def processResponse(response: Either[HttpResponse, BalanceRequestResponse])(implicit
-    hc: HeaderCarrier,
-    request: DataRequest[?]
-  ): Future[Result] =
+  def processResponse(
+      response: Either[HttpResponse, BalanceRequestResponse]
+  )(implicit hc: HeaderCarrier, request: DataRequest[?]): Future[Result] =
     for {
       updateAnswers <- removeBalanceIdFromUserAnswers()
       handlerResponse <- response match {
@@ -55,10 +54,10 @@ class GuaranteeBalanceResponseHandler @Inject() (
       }
     } yield handlerResponse
 
-  private def processBalanceRequestResponse(response: BalanceRequestResponse, userAnswers: UserAnswers)(implicit
-    hc: HeaderCarrier,
-    request: DataRequest[?]
-  ): Future[Result] =
+  private def processBalanceRequestResponse(
+      response: BalanceRequestResponse,
+      userAnswers: UserAnswers
+  )(implicit hc: HeaderCarrier, request: DataRequest[?]): Future[Result] =
     response match {
       case pendingResponse: BalanceRequestPending =>
         processPendingResponse(pendingResponse, userAnswers)
@@ -101,7 +100,9 @@ class GuaranteeBalanceResponseHandler @Inject() (
         errorHandler.onClientError(request, INTERNAL_SERVER_ERROR)
     }
 
-  private def processHttpResponse(failureResponse: HttpResponse)(implicit hc: HeaderCarrier, request: DataRequest[?]): Future[Result] = {
+  private def processHttpResponse(
+      failureResponse: HttpResponse
+  )(implicit hc: HeaderCarrier, request: DataRequest[?]): Future[Result] = {
     logger.warn(s"[GuaranteeBalanceResponseHandler][processHttpResponse] Failed to process Response: $failureResponse")
 
     auditError(
@@ -111,7 +112,10 @@ class GuaranteeBalanceResponseHandler @Inject() (
     errorHandler.onClientError(request, INTERNAL_SERVER_ERROR)
   }
 
-  private def processPendingResponse(balanceResponse: BalanceRequestPending, userAnswers: UserAnswers): Future[Result] = {
+  private def processPendingResponse(
+      balanceResponse: BalanceRequestPending,
+      userAnswers: UserAnswers
+  ): Future[Result] = {
     logger.info("[GuaranteeBalanceResponseHandler][processBalanceRequestResponse] BalanceRequestPending")
     for {
       updatedAnswers <- Future.fromTry(userAnswers.set(BalanceIdPage, balanceResponse.balanceId))
@@ -131,7 +135,9 @@ class GuaranteeBalanceResponseHandler @Inject() (
       _              <- sessionRepository.set(updatedAnswers)
     } yield updatedAnswers
 
-  private def auditBalanceRequestNotMatched(errorPointer: String)(implicit hc: HeaderCarrier, ec: ExecutionContext, request: DataRequest[?]): Unit = {
+  private def auditBalanceRequestNotMatched(
+      errorPointer: String
+  )(implicit hc: HeaderCarrier, ec: ExecutionContext, request: DataRequest[?]): Unit = {
     val balanceRequestNotMatchedMessage = errorPointer match {
       case "RC1.TIN"                                 => AUDIT_ERROR_INCORRECT_EORI
       case "GRR(1).Guarantee reference number (GRN)" => AUDIT_ERROR_INCORRECT_GRN
@@ -146,7 +152,9 @@ class GuaranteeBalanceResponseHandler @Inject() (
     )
   }
 
-  private def auditSuccess(successResponse: BalanceRequestSuccess)(implicit hc: HeaderCarrier, ec: ExecutionContext, request: DataRequest[?]): Unit = {
+  private def auditSuccess(
+      successResponse: BalanceRequestSuccess
+  )(implicit hc: HeaderCarrier, ec: ExecutionContext, request: DataRequest[?]): Unit = {
     logger.info(s"[GuaranteeBalanceResponseHandler][auditSuccess]")
 
     auditService.audit(
@@ -176,12 +184,13 @@ class GuaranteeBalanceResponseHandler @Inject() (
     )
   }
 
-  private def auditError(errorCode: Int, errorMessage: ErrorMessage)(implicit
-    hc: HeaderCarrier,
-    ec: ExecutionContext,
-    request: DataRequest[?]
-  ): Unit = {
-    logger.warn(s"[GuaranteeBalanceResponseHandler][auditError] Failed to process errorMessage: $errorMessage, status Code: $errorCode")
+  private def auditError(
+      errorCode: Int,
+      errorMessage: ErrorMessage
+  )(implicit hc: HeaderCarrier, ec: ExecutionContext, request: DataRequest[?]): Unit = {
+    logger.warn(
+      s"[GuaranteeBalanceResponseHandler][auditError] Failed to process errorMessage: $errorMessage, status Code: $errorCode"
+    )
     auditService.audit(
       UnsuccessfulBalanceAuditModel.apply(
         AUDIT_TYPE_GUARANTEE_BALANCE_SUBMISSION,
@@ -194,4 +203,5 @@ class GuaranteeBalanceResponseHandler @Inject() (
       )
     )
   }
+
 }

@@ -24,15 +24,18 @@ import java.time.Instant
 import scala.util.{Failure, Success, Try}
 
 final case class UserAnswers(
-  id: String,
-  data: JsObject,
-  lastUpdated: Instant
+    id: String,
+    data: JsObject,
+    lastUpdated: Instant
 ) {
 
   def get[A](page: Gettable[A])(implicit rds: Reads[A]): Option[A] =
     Reads.optionNoError(Reads.at(page.path)).reads(data).getOrElse(None)
 
-  def set[A](page: Settable[A] & Gettable[A], newValue: A)(implicit writes: Writes[A], rds: Reads[A]): Try[UserAnswers] = {
+  def set[A](
+      page: Settable[A] & Gettable[A],
+      newValue: A
+  )(implicit writes: Writes[A], rds: Reads[A]): Try[UserAnswers] = {
 
     lazy val hasValueChanged = !get(page).contains(newValue)
 
@@ -43,10 +46,9 @@ final case class UserAnswers(
         Failure(JsResultException(errors))
     }
 
-    updatedData.flatMap {
-      d =>
-        val updatedAnswers = copy(data = d)
-        page.cleanup(Some(newValue), updatedAnswers, hasValueChanged)
+    updatedData.flatMap { d =>
+      val updatedAnswers = copy(data = d)
+      page.cleanup(Some(newValue), updatedAnswers, hasValueChanged)
     }
   }
 
@@ -59,15 +61,15 @@ final case class UserAnswers(
         Success(data)
     }
 
-    updatedData.flatMap {
-      d =>
-        val updatedAnswers = copy(data = d)
-        page.cleanup(None, updatedAnswers, hasChanged = true)
+    updatedData.flatMap { d =>
+      val updatedAnswers = copy(data = d)
+      page.cleanup(None, updatedAnswers, hasChanged = true)
     }
   }
 
   def clear: UserAnswers =
     this.copy(data = Json.obj())
+
 }
 
 object UserAnswers {
@@ -75,21 +77,18 @@ object UserAnswers {
   import play.api.libs.functional.syntax._
 
   implicit def reads(implicit sensitiveFormats: SensitiveFormats): Reads[UserAnswers] =
-    (
-      (__ \ "_id").read[String] and
-        (__ \ "data").read[JsObject](sensitiveFormats.jsObjectReads) and
-        (__ \ "lastUpdated").read(MongoJavatimeFormats.instantReads)
-    )(UserAnswers.apply)
+    (__ \ "_id")
+      .read[String]
+      .and((__ \ "data").read[JsObject](sensitiveFormats.jsObjectReads))
+      .and((__ \ "lastUpdated").read(MongoJavatimeFormats.instantReads))(UserAnswers.apply)
 
   implicit def writes(implicit sensitiveFormats: SensitiveFormats): OWrites[UserAnswers] =
-    (
-      (__ \ "_id").write[String] and
-        (__ \ "data").write[JsObject](sensitiveFormats.jsObjectWrites) and
-        (__ \ "lastUpdated").write(MongoJavatimeFormats.instantWrites)
-    )(
-      o => Tuple.fromProductTyped(o)
-    )
+    (__ \ "_id")
+      .write[String]
+      .and((__ \ "data").write[JsObject](sensitiveFormats.jsObjectWrites))
+      .and((__ \ "lastUpdated").write(MongoJavatimeFormats.instantWrites))(o => Tuple.fromProductTyped(o))
 
   implicit def format(implicit sensitiveFormats: SensitiveFormats): Format[UserAnswers] =
     Format(reads, writes)
+
 }

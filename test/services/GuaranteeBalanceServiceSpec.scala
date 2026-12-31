@@ -76,8 +76,9 @@ class GuaranteeBalanceServiceSpec extends SpecBase with BeforeAndAfterEach {
         when(mockGuaranteeBalanceConnector.submitBalanceRequest(any(), any())(any()))
           .thenReturn(Future.successful(Right(balance)))
 
-        val service = new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
-        val result  = service.submitBalanceRequest().futureValue
+        val service =
+          new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
+        val result = service.submitBalanceRequest().futureValue
         result.value mustEqual balance
 
         verify(mockMongoLockRepository).takeLock(any(), any(), any())
@@ -94,8 +95,9 @@ class GuaranteeBalanceServiceSpec extends SpecBase with BeforeAndAfterEach {
         val request                              = FakeRequest(POST, routes.CheckYourAnswersController.onSubmit().url)
         implicit val dataRequest: DataRequest[?] = DataRequest(request, userAnswers.id, userAnswers)
 
-        val service = new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
-        val result  = service.submitBalanceRequest().futureValue
+        val service =
+          new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
+        val result = service.submitBalanceRequest().futureValue
         result.value mustEqual BalanceRequestSessionExpired
       }
 
@@ -106,34 +108,35 @@ class GuaranteeBalanceServiceSpec extends SpecBase with BeforeAndAfterEach {
 
         val expectedLockId = (userAnswers.id + grn.trim.toLowerCase).hashCode.toString
 
-        when(mockMongoLockRepository.takeLock(eqTo(expectedLockId), eqTo(userAnswers.id), any())).thenReturn(Future.successful(None))
-        val service = new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
-        val result  = service.submitBalanceRequest().futureValue
+        when(mockMongoLockRepository.takeLock(eqTo(expectedLockId), eqTo(userAnswers.id), any()))
+          .thenReturn(Future.successful(None))
+        val service =
+          new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
+        val result = service.submitBalanceRequest().futureValue
         result.value mustEqual BalanceRequestRateLimit
 
         verify(mockMongoLockRepository).takeLock(eqTo(expectedLockId), eqTo(userAnswers.id), any())
       }
 
-      "must redirect to session timeout if at least one of GRN and access code are undefined" in {
+      "must redirect to session timeout if at least one of GRN and access code are undefined" in
+        forAll(arbitrary[(Option[String], Option[String])].retryUntil { case (grn, accessCode) =>
+          !(grn.isDefined && accessCode.isDefined)
+        }) { case (grn, accessCode) =>
+          val userAnswers = emptyUserAnswers
+            .setValue(GuaranteeReferenceNumberPage, grn)
+            .setValue(AccessCodePage, accessCode)
+          val request                              = FakeRequest(POST, routes.CheckYourAnswersController.onSubmit().url)
+          implicit val dataRequest: DataRequest[?] = DataRequest(request, "id", userAnswers)
 
-        forAll(arbitrary[(Option[String], Option[String])].retryUntil {
-          case (grn, accessCode) => !(grn.isDefined && accessCode.isDefined)
-        }) {
-          case (grn, accessCode) =>
-            val userAnswers = emptyUserAnswers
-              .setValue(GuaranteeReferenceNumberPage, grn)
-              .setValue(AccessCodePage, accessCode)
-            val request                              = FakeRequest(POST, routes.CheckYourAnswersController.onSubmit().url)
-            implicit val dataRequest: DataRequest[?] = DataRequest(request, "id", userAnswers)
+          when(mockGuaranteeBalanceConnector.submitBalanceRequest(any(), any())(any()))
+            .thenReturn(Future.successful(Right(balance)))
 
-            when(mockGuaranteeBalanceConnector.submitBalanceRequest(any(), any())(any()))
-              .thenReturn(Future.successful(Right(balance)))
-
-            val service = new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
-            val result  = service.submitBalanceRequest().futureValue
-            result.value mustEqual BalanceRequestSessionExpired
+          val service =
+            new GuaranteeBalanceService(mockGuaranteeBalanceConnector, mockMongoLockRepository, mockFrontendAppConfig)
+          val result = service.submitBalanceRequest().futureValue
+          result.value mustEqual BalanceRequestSessionExpired
         }
-      }
     }
   }
+
 }
