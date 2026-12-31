@@ -34,20 +34,24 @@ class SpecificDataRequiredActionSpec extends SpecBase {
 
   private val internalId = "internalId"
 
-  private class Harness1[T1](page: Gettable[T1])(implicit rds: Reads[T1]) extends SpecificDataRequiredAction1[T1](page) {
+  private class Harness1[T1](page: Gettable[T1])(implicit rds: Reads[T1])
+      extends SpecificDataRequiredAction1[T1](page) {
 
     def callRefine[A](
-      request: DataRequest[A]
+        request: DataRequest[A]
     ): Future[Either[Result, SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]]] =
       refine(request)
+
   }
 
-  private class Harness2[T1, T2](page: Gettable[T2])(implicit rds: Reads[T2]) extends SpecificDataRequiredAction2[T1, T2](page) {
+  private class Harness2[T1, T2](page: Gettable[T2])(implicit rds: Reads[T2])
+      extends SpecificDataRequiredAction2[T1, T2](page) {
 
     def callRefine[A](
-      request: SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]
+        request: SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]
     ): Future[Either[Result, SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest[A]]] =
       refine(request)
+
   }
 
   private case object FakePage extends QuestionPage[String] {
@@ -68,11 +72,10 @@ class SpecificDataRequiredActionSpec extends SpecBase {
 
           val futureResult = action.callRefine(request(emptyUserAnswers))
 
-          whenReady(futureResult) {
-            r =>
-              val result = Future.successful(r.left.value)
-              status(result) mustEqual SEE_OTHER
-              redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
+          whenReady(futureResult) { r =>
+            val result = Future.successful(r.left.value)
+            status(result) mustEqual SEE_OTHER
+            redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
           }
         }
       }
@@ -82,15 +85,14 @@ class SpecificDataRequiredActionSpec extends SpecBase {
 
           val action = new Harness1(FakePage)
 
-          forAll(arbitrary[String]) {
-            str =>
-              val userAnswers = emptyUserAnswers.setValue(FakePage, str)
+          forAll(arbitrary[String]) { str =>
+            val userAnswers = emptyUserAnswers.setValue(FakePage, str)
 
-              val futureResult = action.callRefine(request(userAnswers))
+            val futureResult = action.callRefine(request(userAnswers))
 
-              whenReady(futureResult) {
-                _.value.arg mustEqual str
-              }
+            whenReady(futureResult) {
+              _.value.arg mustEqual str
+            }
           }
         }
       }
@@ -98,7 +100,10 @@ class SpecificDataRequiredActionSpec extends SpecBase {
 
     "getSecond" - {
 
-      def request(userAnswers: UserAnswers, arg1: String): SpecificDataRequestProvider1[String]#SpecificDataRequest[AnyContentAsEmpty.type] =
+      def request(
+          userAnswers: UserAnswers,
+          arg1: String
+      ): SpecificDataRequestProvider1[String]#SpecificDataRequest[AnyContentAsEmpty.type] =
         new SpecificDataRequestProvider1[String].SpecificDataRequest(fakeRequest, internalId, userAnswers, arg1)
 
       "when required data not present in user answers" - {
@@ -106,16 +111,14 @@ class SpecificDataRequiredActionSpec extends SpecBase {
 
           val action = new Harness2[String, String](FakePage)
 
-          forAll(arbitrary[String]) {
-            str1 =>
-              val futureResult = action.callRefine(request(emptyUserAnswers, str1))
+          forAll(arbitrary[String]) { str1 =>
+            val futureResult = action.callRefine(request(emptyUserAnswers, str1))
 
-              whenReady(futureResult) {
-                r =>
-                  val result = Future.successful(r.left.value)
-                  status(result) mustEqual SEE_OTHER
-                  redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
-              }
+            whenReady(futureResult) { r =>
+              val result = Future.successful(r.left.value)
+              status(result) mustEqual SEE_OTHER
+              redirectLocation(result).value mustEqual controllers.routes.SessionExpiredController.onPageLoad().url
+            }
           }
         }
       }
@@ -125,20 +128,19 @@ class SpecificDataRequiredActionSpec extends SpecBase {
 
           val action = new Harness2[String, String](FakePage)
 
-          forAll(arbitrary[String], arbitrary[String]) {
-            (str1, str2) =>
-              val userAnswers = emptyUserAnswers.setValue(FakePage, str2)
+          forAll(arbitrary[String], arbitrary[String]) { (str1, str2) =>
+            val userAnswers = emptyUserAnswers.setValue(FakePage, str2)
 
-              val futureResult = action.callRefine(request(userAnswers, str1))
+            val futureResult = action.callRefine(request(userAnswers, str1))
 
-              whenReady(futureResult) {
-                r =>
-                  r.value.arg._1 mustEqual str1
-                  r.value.arg._2 mustEqual str2
-              }
+            whenReady(futureResult) { r =>
+              r.value.arg._1 mustEqual str1
+              r.value.arg._2 mustEqual str2
+            }
           }
         }
       }
     }
   }
+
 }

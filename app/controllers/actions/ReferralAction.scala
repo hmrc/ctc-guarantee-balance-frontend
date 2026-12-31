@@ -28,15 +28,17 @@ trait ReferralActionProvider {
   def apply(referral: Option[Referral]): ReferralAction
 }
 
-class ReferralActionProviderImpl @Inject() (referralService: ReferralService)(implicit executionContext: ExecutionContext, parser: BodyParsers.Default)
-    extends ReferralActionProvider {
+class ReferralActionProviderImpl @Inject() (referralService: ReferralService)(
+    implicit executionContext: ExecutionContext,
+    parser: BodyParsers.Default
+) extends ReferralActionProvider {
 
   override def apply(referral: Option[Referral]): ReferralAction = new ReferralAction(referral)(referralService)
 }
 
-class ReferralAction(referral: Option[Referral])(referralService: ReferralService)(implicit
-  val executionContext: ExecutionContext,
-  val parser: BodyParsers.Default
+class ReferralAction(referral: Option[Referral])(referralService: ReferralService)(
+    implicit val executionContext: ExecutionContext,
+    val parser: BodyParsers.Default
 ) extends ActionBuilder[Request, AnyContent] {
 
   override def invokeBlock[A](request: Request[A], block: Request[A] => Future[Result]): Future[Result] =
@@ -44,4 +46,5 @@ class ReferralAction(referral: Option[Referral])(referralService: ReferralServic
       case Some(value) => block(request).map(referralService.setReferralInSession(_, value)(request))
       case None        => block(request)
     }
+
 }

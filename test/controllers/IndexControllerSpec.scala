@@ -24,17 +24,14 @@ import play.api.test.Helpers._
 
 class IndexControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
 
-  "must redirect to start of journey with no set referral" in {
+  "must redirect to start of journey with no set referral" in
+    forAll(arbitrary[Option[UserAnswers]]) { userAnswers =>
+      setExistingUserAnswers(userAnswers)
+      val request = FakeRequest(GET, routes.IndexController.onPageLoad(Some(Referral.GovUK)).url)
+      val result  = route(app, request).value
 
-    forAll(arbitrary[Option[UserAnswers]]) {
-      userAnswers =>
-        setExistingUserAnswers(userAnswers)
-        val request = FakeRequest(GET, routes.IndexController.onPageLoad(Some(Referral.GovUK)).url)
-        val result  = route(app, request).value
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual routes.StartController.start(Some(Referral.GovUK)).url
+      status(result) mustEqual SEE_OTHER
+      redirectLocation(result).value mustEqual routes.StartController.start(Some(Referral.GovUK)).url
     }
-  }
 
 }

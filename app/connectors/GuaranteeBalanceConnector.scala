@@ -35,8 +35,8 @@ import java.time.Instant
 import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
-class GuaranteeBalanceConnector @Inject() (http: HttpClientV2, appConfig: FrontendAppConfig)(implicit
-  ec: ExecutionContext
+class GuaranteeBalanceConnector @Inject() (http: HttpClientV2, appConfig: FrontendAppConfig)(
+    implicit ec: ExecutionContext
 ) extends HttpErrorFunctions
     with Logging {
 
@@ -45,37 +45,41 @@ class GuaranteeBalanceConnector @Inject() (http: HttpClientV2, appConfig: Fronte
   )
 
   // scalastyle:off cyclomatic.complexity
-  def submitBalanceRequest(request: BalanceRequest, grn: String)(implicit
-    hc: HeaderCarrier
+  def submitBalanceRequest(request: BalanceRequest, grn: String)(
+      implicit hc: HeaderCarrier
   ): Future[Either[HttpResponse, BalanceRequestResponse]] = {
     val url = url"${appConfig.guaranteeBalanceUrl}/$grn/balance"
 
     implicit val eitherBalanceIdOrResponseReads: HttpReads[Either[HttpResponse, BalanceRequestResponse]] =
-      HttpReads[HttpResponse].map {
-        response =>
-          response.status match {
-            case Status.OK =>
-              Right(response.json.as[BalanceRequestResponse])
-            case Status.TOO_MANY_REQUESTS =>
-              logger.warn("[GuaranteeBalanceConnector][submitBalanceRequest] TOO_MANY_REQUESTS response from back end call")
-              Right(BalanceRequestRateLimit)
-            case Status.BAD_REQUEST =>
-              logger.warn(s"[GuaranteeBalanceConnector][submitBalanceRequest] BAD_REQUEST response: ${response.body}")
-              response.json.as[BadRequestResponse] match {
-                case BadRequestResponse("INVALID_GUARANTEE_TYPE", _) =>
-                  Right(BalanceRequestUnsupportedGuaranteeType)
-                case BadRequestResponse(_, message) if message.toLowerCase.contains("the guarantee reference number is not in the correct format") =>
-                  Right(BalanceRequestNotMatched(response.body))
-                case _ =>
-                  Left(response)
-              }
-            case Status.NOT_FOUND =>
-              logger.info(s"[GuaranteeBalanceConnector][submitBalanceRequest] NOT_FOUND response: ${response.body}")
-              Right(BalanceRequestNotMatched(response.body))
-            case _ =>
-              logger.warn(s"[GuaranteeBalanceConnector][submitBalanceRequest] INTERNAL_SERVER_ERROR response: ${response.body}")
-              Left(response)
-          }
+      HttpReads[HttpResponse].map { response =>
+        response.status match {
+          case Status.OK =>
+            Right(response.json.as[BalanceRequestResponse])
+          case Status.TOO_MANY_REQUESTS =>
+            logger.warn(
+              "[GuaranteeBalanceConnector][submitBalanceRequest] TOO_MANY_REQUESTS response from back end call"
+            )
+            Right(BalanceRequestRateLimit)
+          case Status.BAD_REQUEST =>
+            logger.warn(s"[GuaranteeBalanceConnector][submitBalanceRequest] BAD_REQUEST response: ${response.body}")
+            response.json.as[BadRequestResponse] match {
+              case BadRequestResponse("INVALID_GUARANTEE_TYPE", _) =>
+                Right(BalanceRequestUnsupportedGuaranteeType)
+              case BadRequestResponse(_, message)
+                  if message.toLowerCase.contains("the guarantee reference number is not in the correct format") =>
+                Right(BalanceRequestNotMatched(response.body))
+              case _ =>
+                Left(response)
+            }
+          case Status.NOT_FOUND =>
+            logger.info(s"[GuaranteeBalanceConnector][submitBalanceRequest] NOT_FOUND response: ${response.body}")
+            Right(BalanceRequestNotMatched(response.body))
+          case _ =>
+            logger.warn(
+              s"[GuaranteeBalanceConnector][submitBalanceRequest] INTERNAL_SERVER_ERROR response: ${response.body}"
+            )
+            Left(response)
+        }
       }
 
     http
@@ -86,17 +90,18 @@ class GuaranteeBalanceConnector @Inject() (http: HttpClientV2, appConfig: Fronte
   }
   // scalastyle:on cyclomatic.complexity
 
-  def queryPendingBalance(balanceId: BalanceId)(implicit hc: HeaderCarrier): Future[Either[HttpResponse, BalanceRequestResponse]] = {
+  def queryPendingBalance(
+      balanceId: BalanceId
+  )(implicit hc: HeaderCarrier): Future[Either[HttpResponse, BalanceRequestResponse]] = {
     val url = url"${appConfig.guaranteeBalanceUrl}/balances/${balanceId.value}"
 
     implicit val eitherBalanceIdOrPendingResponseReads: HttpReads[Either[HttpResponse, BalanceRequestResponse]] =
-      HttpReads[HttpResponse].map {
-        response =>
-          response.status match {
-            case Status.OK        => Right(processQuerySuccessResponse(balanceId, response))
-            case Status.NOT_FOUND => Right(BalanceRequestPendingExpired(balanceId))
-            case _                => Left(response)
-          }
+      HttpReads[HttpResponse].map { response =>
+        response.status match {
+          case Status.OK        => Right(processQuerySuccessResponse(balanceId, response))
+          case Status.NOT_FOUND => Right(BalanceRequestPendingExpired(balanceId))
+          case _                => Left(response)
+        }
       }
 
     http
@@ -110,17 +115,21 @@ class GuaranteeBalanceConnector @Inject() (http: HttpClientV2, appConfig: Fronte
     balanceRequestResponse.response match {
       case Some(response) =>
         response match {
-          case fe: BalanceRequestFunctionalError => convertErrorTypeToBalanceRequestResponse(fe.errors).getOrElse(response)
-          case _                                 => response
+          case fe: BalanceRequestFunctionalError =>
+            convertErrorTypeToBalanceRequestResponse(fe.errors).getOrElse(response)
+          case _ => response
         }
       case _ =>
         val currentTime        = Instant.now()
         val timeRequestExpires = balanceRequestResponse.requestedAt.plusSeconds(appConfig.guaranteeBalanceExpiryTime)
-        if (currentTime.isBefore(timeRequestExpires)) BalanceRequestPending(balanceId) else BalanceRequestPendingExpired(balanceId)
+        if (currentTime.isBefore(timeRequestExpires)) BalanceRequestPending(balanceId)
+        else BalanceRequestPendingExpired(balanceId)
     }
   }
 
-  private def convertErrorTypeToBalanceRequestResponse(errorTypes: NonEmptyList[FunctionalError]): Option[BalanceRequestResponse] =
+  private def convertErrorTypeToBalanceRequestResponse(
+      errorTypes: NonEmptyList[FunctionalError]
+  ): Option[BalanceRequestResponse] =
     errorTypes.toList.flatMap(getProcessableErrorResponses).headOption
 
   private def getProcessableErrorResponses(errorType: FunctionalError): Option[BalanceRequestResponse] =
@@ -131,4 +140,5 @@ class GuaranteeBalanceConnector @Inject() (http: HttpClientV2, appConfig: Fronte
         Some(BalanceRequestUnsupportedGuaranteeType)
       case _ => None
     }
+
 }

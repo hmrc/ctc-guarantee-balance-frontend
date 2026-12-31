@@ -30,4 +30,5 @@ trait ClearValueOnChangePage[A] extends QuestionPage[A] {
     } else {
       super.cleanup(value, userAnswers, hasValueChanged)
     }
+
 }

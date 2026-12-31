@@ -25,4 +25,5 @@ object GuaranteeReference {
 
   implicit val guaranteeReferenceFormat: Format[GuaranteeReference] =
     Json.valueFormat[GuaranteeReference]
+
 }

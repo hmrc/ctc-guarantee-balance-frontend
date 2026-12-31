@@ -25,16 +25,13 @@ import views.html.DetailsDontMatchView
 import javax.inject.Inject
 
 class DetailsDontMatchController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  view: DetailsDontMatchView
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    view: DetailsDontMatchView
 ) extends FrontendBaseController
     with I18nSupport {
 
-  def onPageLoad: Action[AnyContent] = actions.requireData {
-    implicit request =>
-      Ok(view())
-  }
+  def onPageLoad: Action[AnyContent] = actions.requireData(implicit request => Ok(view()))
 
 }

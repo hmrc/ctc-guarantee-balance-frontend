@@ -32,33 +32,30 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
 
     "must return Some(row)" - {
 
-      "when GuaranteeReferenceNumberPage defined" in {
+      "when GuaranteeReferenceNumberPage defined" in
+        forAll(arbitrary[Mode], arbitrary[String]) { (mode, answer) =>
+          val answers: UserAnswers = emptyUserAnswers.setValue(GuaranteeReferenceNumberPage, answer)
 
-        forAll(arbitrary[Mode], arbitrary[String]) {
-          (mode, answer) =>
-            val answers: UserAnswers = emptyUserAnswers.setValue(GuaranteeReferenceNumberPage, answer)
+          val helper = new CheckYourAnswersHelper(answers, mode)
+          val result = helper.guaranteeReferenceNumber
 
-            val helper = new CheckYourAnswersHelper(answers, mode)
-            val result = helper.guaranteeReferenceNumber
-
-            result.value mustEqual SummaryListRow(
-              key = Key("Guarantee Reference Number (GRN)".toText),
-              value = Value(answer.toText),
-              actions = Some(
-                Actions(
-                  items = List(
-                    ActionItem(
-                      content = "Change".toText,
-                      href = routes.GuaranteeReferenceNumberController.onPageLoad(mode).url,
-                      visuallyHiddenText = Some("Guarantee Reference Number (GRN)"),
-                      attributes = Map("id" -> "change-guarantee-reference-number")
-                    )
+          result.value mustEqual SummaryListRow(
+            key = Key("Guarantee Reference Number (GRN)".toText),
+            value = Value(answer.toText),
+            actions = Some(
+              Actions(
+                items = List(
+                  ActionItem(
+                    content = "Change".toText,
+                    href = routes.GuaranteeReferenceNumberController.onPageLoad(mode).url,
+                    visuallyHiddenText = Some("Guarantee Reference Number (GRN)"),
+                    attributes = Map("id" -> "change-guarantee-reference-number")
                   )
                 )
               )
             )
+          )
         }
-      }
     }
   }
 
@@ -77,33 +74,30 @@ class CheckYourAnswersHelperSpec extends SpecBase with AppWithDefaultMockFixture
     }
 
     "must return Some(row)" - {
-      "when AccessCodePage defined" in {
+      "when AccessCodePage defined" in
+        forAll(arbitrary[Mode], stringsOfLength(accessCodeLength)) { (mode, answer) =>
+          val answers: UserAnswers = emptyUserAnswers.setValue(AccessCodePage, answer)
 
-        forAll(arbitrary[Mode], stringsOfLength(accessCodeLength)) {
-          (mode, answer) =>
-            val answers: UserAnswers = emptyUserAnswers.setValue(AccessCodePage, answer)
+          val helper = new CheckYourAnswersHelper(answers, mode)
+          val result = helper.accessCode
 
-            val helper = new CheckYourAnswersHelper(answers, mode)
-            val result = helper.accessCode
-
-            result.value mustEqual SummaryListRow(
-              key = Key("Access code".toText),
-              value = Value("••••".toText),
-              actions = Some(
-                Actions(
-                  items = List(
-                    ActionItem(
-                      content = "Change".toText,
-                      href = routes.AccessCodeController.onPageLoad(mode).url,
-                      visuallyHiddenText = Some("access code"),
-                      attributes = Map("id" -> "change-access-code")
-                    )
+          result.value mustEqual SummaryListRow(
+            key = Key("Access code".toText),
+            value = Value("••••".toText),
+            actions = Some(
+              Actions(
+                items = List(
+                  ActionItem(
+                    content = "Change".toText,
+                    href = routes.AccessCodeController.onPageLoad(mode).url,
+                    visuallyHiddenText = Some("access code"),
+                    attributes = Map("id" -> "change-access-code")
                   )
                 )
               )
             )
+          )
         }
-      }
     }
   }
 

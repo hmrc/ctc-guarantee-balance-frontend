@@ -22,17 +22,18 @@ import viewModels.audit.AuditConstants._
 
 import java.time.LocalDateTime
 
-case class UnsuccessfulBalanceAuditModel(override val auditType: String,
-                                         guaranteeReferenceNumber: String,
-                                         accessCode: String,
-                                         internalId: String,
-                                         dateTime: LocalDateTime,
-                                         status: Int,
-                                         errorMessage: ErrorMessage
+case class UnsuccessfulBalanceAuditModel(
+    override val auditType: String,
+    guaranteeReferenceNumber: String,
+    accessCode: String,
+    internalId: String,
+    dateTime: LocalDateTime,
+    status: Int,
+    errorMessage: ErrorMessage
 ) extends JsonAuditModel {
 
   override val detail: JsValue = Json.obj(
-    AUDIT_FIELD_EORI_NUMBER             -> "-", // EORI is not captured in P5 but remains part of the pre-existing audit structure from P4
+    AUDIT_FIELD_EORI_NUMBER -> "-", // EORI is not captured in P5 but remains part of the pre-existing audit structure from P4
     AUDIT_FIELD_GRN_NUMBER              -> guaranteeReferenceNumber,
     AUDIT_FIELD_ACCESS_CODE             -> accessCode,
     AUDIT_FIELD_GG_INTERNAL_ID          -> internalId,
@@ -41,18 +42,28 @@ case class UnsuccessfulBalanceAuditModel(override val auditType: String,
     AUDIT_FIELD_ERROR_MESSAGE           -> errorMessage.errorMessage,
     AUDIT_FIELD_DISPLAYED_ERROR_MESSAGE -> errorMessage.displayedErrorMessage
   )
+
 }
 
 object UnsuccessfulBalanceAuditModel {
 
   def apply(
-    auditType: String,
-    guaranteeReferenceNumber: String,
-    accessCode: String,
-    internalId: String,
-    dateTime: LocalDateTime,
-    status: Int,
-    errorMessage: ErrorMessage
+      auditType: String,
+      guaranteeReferenceNumber: String,
+      accessCode: String,
+      internalId: String,
+      dateTime: LocalDateTime,
+      status: Int,
+      errorMessage: ErrorMessage
   ): UnsuccessfulBalanceAuditModel =
-    new UnsuccessfulBalanceAuditModel(auditType, guaranteeReferenceNumber, accessCode, internalId, dateTime, status, errorMessage)
+    new UnsuccessfulBalanceAuditModel(
+      auditType,
+      guaranteeReferenceNumber,
+      accessCode,
+      internalId,
+      dateTime,
+      status,
+      errorMessage
+    )
+
 }

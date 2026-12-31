@@ -40,9 +40,7 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
 
   class Harness(authAction: IdentifierAction) {
 
-    def test(): Action[AnyContent] = authAction {
-      _ => Results.Ok
-    }
+    def test(): Action[AnyContent] = authAction(_ => Results.Ok)
   }
 
   private val mockAuthConnector: AuthConnector = mock[AuthConnector]
@@ -94,10 +92,7 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
         val harness = new Harness(authAction)
         val result  = harness.test()(fakeRequest)
 
-        whenReady(result.failed) {
-          result =>
-            result mustBe an[UnauthorizedException]
-        }
+        whenReady(result.failed)(result => result mustBe an[UnauthorizedException])
       }
     }
 
@@ -105,29 +100,26 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
 
       "must redirect the user to log in" - {
 
-        "when session has referral value" in {
+        "when session has referral value" in
+          forAll(arbitrary[Referral]) { referral =>
+            when(mockReferralService.getReferralFromSession(any()))
+              .thenReturn(Some(referral))
 
-          forAll(arbitrary[Referral]) {
-            referral =>
-              when(mockReferralService.getReferralFromSession(any()))
-                .thenReturn(Some(referral))
+            val authAction = new AuthenticatedIdentifierAction(
+              new FakeFailingAuthConnector(new MissingBearerToken),
+              mockFrontendAppConfig,
+              bodyParser,
+              mockReferralService
+            )
 
-              val authAction = new AuthenticatedIdentifierAction(
-                new FakeFailingAuthConnector(new MissingBearerToken),
-                mockFrontendAppConfig,
-                bodyParser,
-                mockReferralService
-              )
+            val harness = new Harness(authAction)
+            val result  = harness.test()(fakeRequest.withSession(Referral.key -> referral.toString))
 
-              val harness = new Harness(authAction)
-              val result  = harness.test()(fakeRequest.withSession(Referral.key -> referral.toString))
+            status(result) mustEqual SEE_OTHER
 
-              status(result) mustEqual SEE_OTHER
-
-              redirectLocation(result).get mustEqual
-                s"http://localhost:9949/auth-login-stub/gg-sign-in?continue=http%3A%2F%2Flocalhost%3A9462%2Fcheck-transit-guarantee-balance%3Freferral%3D$referral"
+            redirectLocation(result).get mustEqual
+              s"http://localhost:9949/auth-login-stub/gg-sign-in?continue=http%3A%2F%2Flocalhost%3A9462%2Fcheck-transit-guarantee-balance%3Freferral%3D$referral"
           }
-        }
 
         "when session does not have referral value" in {
           when(mockReferralService.getReferralFromSession(any()))
@@ -252,11 +244,16 @@ class AuthActionSpec extends SpecBase with BeforeAndAfterEach {
       }
     }
   }
+
 }
 
 class FakeFailingAuthConnector @Inject() (exceptionToReturn: Throwable) extends AuthConnector {
   val serviceUrl: String = ""
 
-  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[A] =
+  override def authorise[A](predicate: Predicate, retrieval: Retrieval[A])(
+      implicit hc: HeaderCarrier,
+      ec: ExecutionContext
+  ): Future[A] =
     Future.failed(exceptionToReturn)
+
 }

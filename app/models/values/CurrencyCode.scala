@@ -25,4 +25,5 @@ object CurrencyCode {
 
   implicit val currencyCodeFormat: Format[CurrencyCode] =
     Json.valueFormat[CurrencyCode]
+
 }

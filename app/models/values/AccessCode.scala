@@ -24,4 +24,5 @@ object AccessCode {
 
   implicit val accessCodeFormat: Format[AccessCode] =
     Json.valueFormat[AccessCode]
+
 }

@@ -29,4 +29,5 @@ object ErrorType {
   val NotMatchedErrorType: ErrorType  = ErrorType(12)
   val InvalidDataErrorType: ErrorType = ErrorType(14)
 }
+
 // scalastyle:on magic.number

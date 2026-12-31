@@ -32,4 +32,5 @@ trait Settable[A] extends Query {
 
   def cleanup(value: Option[A], userAnswers: UserAnswers, hasChanged: Boolean): Try[UserAnswers] =
     Success(userAnswers)
+
 }

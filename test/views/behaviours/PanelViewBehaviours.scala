@@ -22,9 +22,8 @@ trait PanelViewBehaviours extends ViewBehaviours {
     "page with a panel" - {
       "when rendered" - {
 
-        "must have a panel" in {
+        "must have a panel" in
           assertRenderedByCssSelector(doc, ".govuk-panel")
-        }
 
         "must have a body" in {
           val panelBody = getElementByClass(doc, "govuk-panel__body")
@@ -32,4 +31,5 @@ trait PanelViewBehaviours extends ViewBehaviours {
         }
       }
     }
+
 }

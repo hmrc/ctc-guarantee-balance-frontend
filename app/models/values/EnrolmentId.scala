@@ -25,4 +25,5 @@ object EnrolmentId {
 
   implicit val enrolmentIdFormat: Format[EnrolmentId] =
     Json.valueFormat[EnrolmentId]
+
 }

@@ -54,15 +54,14 @@ class ReferralServiceSpec extends SpecBase with ScalaCheckPropertyChecks {
   }
 
   "setReferralInSession" - {
-    "must set referral in session" in {
-      forAll(arbitrary[Referral]) {
-        referral =>
-          implicit val request: FakeRequest[AnyContentAsEmpty.type] = fakeRequest
-          val resultBefore                                          = Ok
-          resultBefore.session.get(Referral.key) mustNot be(defined)
-          val resultAfter = referralService.setReferralInSession(resultBefore, referral)
-          resultAfter.session.get(Referral.key).get mustEqual referral.toString
+    "must set referral in session" in
+      forAll(arbitrary[Referral]) { referral =>
+        implicit val request: FakeRequest[AnyContentAsEmpty.type] = fakeRequest
+        val resultBefore                                          = Ok
+        resultBefore.session.get(Referral.key) mustNot be(defined)
+        val resultAfter = referralService.setReferralInSession(resultBefore, referral)
+        resultAfter.session.get(Referral.key).get mustEqual referral.toString
       }
-    }
   }
+
 }

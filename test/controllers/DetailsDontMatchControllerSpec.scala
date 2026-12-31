@@ -39,4 +39,5 @@ class DetailsDontMatchControllerSpec extends SpecBase with AppWithDefaultMockFix
         view()(request, messages).toString
     }
   }
+
 }

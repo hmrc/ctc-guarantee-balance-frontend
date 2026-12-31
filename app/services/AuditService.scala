@@ -34,13 +34,16 @@ class AuditService @Inject() (appConfig: FrontendAppConfig, auditConnector: Audi
     auditConnector.sendExtendedEvent(evt)
   }
 
-  private def extendedDataEvent(auditModel: JsonAuditModel, path: String)(implicit hc: HeaderCarrier): ExtendedDataEvent =
+  private def extendedDataEvent(auditModel: JsonAuditModel, path: String)(
+      implicit hc: HeaderCarrier
+  ): ExtendedDataEvent =
     ExtendedDataEvent(
       auditSource = appConfig.appName,
       auditType = auditModel.auditType,
       tags = AuditExtensions.auditHeaderCarrier(hc).toAuditTags(path),
       detail = auditModel.detail
     )
+
 }
 
 trait JsonAuditModel {

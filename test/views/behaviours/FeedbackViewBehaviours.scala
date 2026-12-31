@@ -21,24 +21,27 @@ trait FeedbackViewBehaviours extends ViewBehaviours {
   def pageWithFeedback(): Unit =
     "page with a feedback summary" - {
       "when rendered" - {
-        "must have a h2" - {
-          behave like pageWithContent("h2", "Before you go")
-        }
+        "must have a h2" -
+          behave.like(pageWithContent("h2", "Before you go"))
 
-        "must have a paragraph" - {
-          behave like pageWithContent(
-            tag = "p",
-            expectedText = "Your feedback helps us make our service better. Take a short survey to share your feedback on this service."
+        "must have a paragraph" -
+          behave.like(
+            pageWithContent(
+              tag = "p",
+              expectedText =
+                "Your feedback helps us make our service better. Take a short survey to share your feedback on this service."
+            )
           )
-        }
 
-        "must have a link" - {
-          behave like pageWithLink(
-            id = "feedback",
-            expectedText = "Take a short survey",
-            expectedHref = frontendAppConfig.feedbackUrl
+        "must have a link" -
+          behave.like(
+            pageWithLink(
+              id = "feedback",
+              expectedText = "Take a short survey",
+              expectedHref = frontendAppConfig.feedbackUrl
+            )
           )
-        }
       }
     }
+
 }

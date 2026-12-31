@@ -26,9 +26,9 @@ sealed abstract class LabelSize(val className: String) {
 
 object LabelSize {
   case object XL extends LabelSize("govuk-label--xl")
-  case object L extends LabelSize("govuk-label--l")
-  case object M extends LabelSize("govuk-label--m")
-  case object S extends LabelSize("govuk-label--s")
+  case object L  extends LabelSize("govuk-label--l")
+  case object M  extends LabelSize("govuk-label--m")
+  case object S  extends LabelSize("govuk-label--s")
 
   implicit def sizeToOptionString(size: LabelSize): Option[String] = Some(size.toString)
 }

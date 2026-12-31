@@ -28,4 +28,5 @@ class BalancePageSpec extends PageBehaviours {
 
     beRemovable[String](BalancePage)
   }
+
 }

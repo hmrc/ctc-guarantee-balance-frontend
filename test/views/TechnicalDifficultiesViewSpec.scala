@@ -22,26 +22,30 @@ import views.html.TechnicalDifficultiesView
 
 class TechnicalDifficultiesViewSpec extends ViewBehaviours {
 
-  private val contactUrl = "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/new-computerised-transit-system-enquiries"
+  private val contactUrl =
+    "https://www.gov.uk/government/organisations/hm-revenue-customs/contact/new-computerised-transit-system-enquiries"
 
   override def view: HtmlFormat.Appendable =
     injector.instanceOf[TechnicalDifficultiesView].apply()(fakeRequest, messages)
 
   override val prefix: String = "technicalDifficulties"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "Try again later.")
+  behave.like(pageWithContent("p", "Try again later."))
 
-  behave like pageWithContent("p", "We saved your answers. They will be available for 15 minutes.")
+  behave.like(pageWithContent("p", "We saved your answers. They will be available for 15 minutes."))
 
-  behave like pageWithLink(
-    "contact",
-    "Contact the New Computerised Transit System (NCTS) helpdesk if you need to speak to someone about your guarantee balance (opens in a new tab)",
-    contactUrl
+  behave.like(
+    pageWithLink(
+      "contact",
+      "Contact the New Computerised Transit System (NCTS) helpdesk if you need to speak to someone about your guarantee balance (opens in a new tab)",
+      contactUrl
+    )
   )
+
 }

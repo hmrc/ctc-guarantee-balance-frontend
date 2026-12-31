@@ -34,21 +34,28 @@ class GuaranteeReferenceNumberViewSpec extends InputTextViewBehaviours[String] {
 
   override val prefix: String = "guaranteeReferenceNumber"
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaNumStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaNumStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "You can only check the balance of a comprehensive guarantee, guarantee waiver or individual guarantee with multiple usage.")
-
-  behave like pageWithHint(
-    "The Guarantee Reference Number (GRN) will be 17 characters long and include both letters and numbers. For example, 01GB1234567890120."
+  behave.like(
+    pageWithContent(
+      "p",
+      "You can only check the balance of a comprehensive guarantee, guarantee waiver or individual guarantee with multiple usage."
+    )
   )
 
-  behave like pageWithInputText(Some(InputSize.Width20))
+  behave.like(
+    pageWithHint(
+      "The Guarantee Reference Number (GRN) will be 17 characters long and include both letters and numbers. For example, 01GB1234567890120."
+    )
+  )
 
-  behave like pageWithContinueButton("Continue")
+  behave.like(pageWithInputText(Some(InputSize.Width20)))
+
+  behave.like(pageWithContinueButton("Continue"))
 }

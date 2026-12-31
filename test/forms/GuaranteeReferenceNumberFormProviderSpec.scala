@@ -38,36 +38,48 @@ class GuaranteeReferenceNumberFormProviderSpec extends StringFieldBehaviours {
 
       val fieldName = "value"
 
-      behave like fieldThatBindsValidData(
-        form = form,
-        fieldName = fieldName,
-        validDataGenerator = stringsWithMaxLength(maxLength)
+      behave.like(
+        fieldThatBindsValidData(
+          form = form,
+          fieldName = fieldName,
+          validDataGenerator = stringsWithMaxLength(maxLength)
+        )
       )
 
-      behave like fieldWithMaxLength(form = form,
-                                     fieldName = fieldName,
-                                     maxLength = maxLength,
-                                     lengthError = FormError(fieldName, maxLengthKey, Seq(maxLength))
+      behave.like(
+        fieldWithMaxLength(
+          form = form,
+          fieldName = fieldName,
+          maxLength = maxLength,
+          lengthError = FormError(fieldName, maxLengthKey, Seq(maxLength))
+        )
       )
 
-      behave like fieldWithMinLength(form = form,
-                                     fieldName = fieldName,
-                                     minLength = minLength,
-                                     lengthError = FormError(fieldName, minLengthKey, Seq(minLength))
+      behave.like(
+        fieldWithMinLength(
+          form = form,
+          fieldName = fieldName,
+          minLength = minLength,
+          lengthError = FormError(fieldName, minLengthKey, Seq(minLength))
+        )
       )
 
-      behave like mandatoryField(
-        form = form,
-        fieldName = fieldName,
-        requiredError = FormError(fieldName, requiredKey)
+      behave.like(
+        mandatoryField(
+          form = form,
+          fieldName = fieldName,
+          requiredError = FormError(fieldName, requiredKey)
+        )
       )
 
-      behave like fieldThatDoesNotBindInvalidData(
-        form = form,
-        fieldName = fieldName,
-        alphaNumericRegex,
-        maxLength,
-        invalidKey = invalidKey
+      behave.like(
+        fieldThatDoesNotBindInvalidData(
+          form = form,
+          fieldName = fieldName,
+          alphaNumericRegex,
+          maxLength,
+          invalidKey = invalidKey
+        )
       )
 
       "must remove spaces on bound strings" in {
@@ -83,4 +95,5 @@ class GuaranteeReferenceNumberFormProviderSpec extends StringFieldBehaviours {
 
     }
   }
+
 }

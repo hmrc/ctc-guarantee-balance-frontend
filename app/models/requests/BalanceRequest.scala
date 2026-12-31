@@ -20,7 +20,7 @@ import models.values.*
 import play.api.libs.json.{Json, Writes}
 
 case class BalanceRequest(
-  accessCode: AccessCode
+    accessCode: AccessCode
 )
 
 object BalanceRequest {

@@ -32,7 +32,7 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
 
   private val config: FrontendAppConfig                   = app.injector.instanceOf[FrontendAppConfig]
   private val dateTimeService: DateTimeService            = app.injector.instanceOf[DateTimeService]
-  implicit private val sensitiveFormats: SensitiveFormats = app.injector.instanceOf[SensitiveFormats]
+  private implicit val sensitiveFormats: SensitiveFormats = app.injector.instanceOf[SensitiveFormats]
 
   override protected val repository: SessionRepository = new SessionRepository(mongoComponent, config, dateTimeService)
 
@@ -55,8 +55,10 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
         result.value.id mustEqual userAnswers1.id
         result.value.data mustEqual userAnswers1.data
 
-        result.value.lastUpdated `equals` userAnswers1.lastUpdated.truncatedTo(
-          java.time.temporal.ChronoUnit.MILLIS
+        result.value.lastUpdated.`equals`(
+          userAnswers1.lastUpdated.truncatedTo(
+            java.time.temporal.ChronoUnit.MILLIS
+          )
         ) mustEqual true
       }
 
@@ -80,8 +82,10 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
         getResult.id mustEqual userAnswers1.id
         getResult.data mustEqual userAnswers1.data
 
-        getResult.lastUpdated `isAfter` userAnswers1.lastUpdated.truncatedTo(
-          java.time.temporal.ChronoUnit.MILLIS
+        getResult.lastUpdated.`isAfter`(
+          userAnswers1.lastUpdated.truncatedTo(
+            java.time.temporal.ChronoUnit.MILLIS
+          )
         ) mustEqual true
       }
 
@@ -95,8 +99,10 @@ class SessionRepositorySpec extends ItSpecBase with DefaultPlayMongoRepositorySu
         getResult.id mustEqual userAnswers2.id
         getResult.data mustEqual userAnswers2.data
 
-        getResult.lastUpdated `isAfter` userAnswers2.lastUpdated.truncatedTo(
-          java.time.temporal.ChronoUnit.MILLIS
+        getResult.lastUpdated.`isAfter`(
+          userAnswers2.lastUpdated.truncatedTo(
+            java.time.temporal.ChronoUnit.MILLIS
+          )
         ) mustEqual true
       }
     }

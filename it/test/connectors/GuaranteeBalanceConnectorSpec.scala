@@ -41,7 +41,7 @@ class GuaranteeBalanceConnectorSpec extends ItSpecBase with WireMockServerHandle
       .guiceApplicationBuilder()
       .configure("microservice.services.common-transit-convention-guarantee-balance.port" -> server.port())
 
-  implicit private val hc: HeaderCarrier = HeaderCarrier()
+  private implicit val hc: HeaderCarrier = HeaderCarrier()
   private val grn: GuaranteeReference    = GuaranteeReference("guarref")
 
   private def queryBalanceRequestUrlFor(balanceId: BalanceId) = s"/balances/${balanceId.value}"
@@ -152,19 +152,18 @@ class GuaranteeBalanceConnectorSpec extends ItSpecBase with WireMockServerHandle
         val errorResponses = Gen.chooseNum(401, 599).suchThat(_ != Status.NOT_FOUND)
         val balanceId      = BalanceId(testUuid)
 
-        forAll(errorResponses) {
-          errorResponse =>
-            server.stubFor(
-              get(urlEqualTo(queryBalanceRequestUrlFor(balanceId)))
-                .withHeader(HeaderNames.ACCEPT, equalTo("application/vnd.hmrc.2.0+json"))
-                .willReturn(aResponse().withStatus(errorResponse))
-            )
+        forAll(errorResponses) { errorResponse =>
+          server.stubFor(
+            get(urlEqualTo(queryBalanceRequestUrlFor(balanceId)))
+              .withHeader(HeaderNames.ACCEPT, equalTo("application/vnd.hmrc.2.0+json"))
+              .willReturn(aResponse().withStatus(errorResponse))
+          )
 
-            val result = connector.queryPendingBalance(BalanceId(testUuid)).futureValue
+          val result = connector.queryPendingBalance(BalanceId(testUuid)).futureValue
 
-            val response = result.left.value
+          val response = result.left.value
 
-            response.status mustEqual errorResponse
+          response.status mustEqual errorResponse
         }
       }
 
@@ -423,48 +422,47 @@ class GuaranteeBalanceConnectorSpec extends ItSpecBase with WireMockServerHandle
           .suchThat(_ != Status.NOT_FOUND)
           .suchThat(_ != Status.TOO_MANY_REQUESTS)
 
-        forAll(errorResponses) {
-          errorResponse =>
-            server.stubFor(
-              post(urlEqualTo(submitBalanceRequestUrl(grn.value)))
-                .withHeader(HeaderNames.ACCEPT, equalTo("application/vnd.hmrc.2.0+json"))
-                .withRequestBody(equalToJson(requestAsJsonString))
-                .willReturn(
-                  aResponse()
-                    .withStatus(errorResponse)
-                )
-            )
+        forAll(errorResponses) { errorResponse =>
+          server.stubFor(
+            post(urlEqualTo(submitBalanceRequestUrl(grn.value)))
+              .withHeader(HeaderNames.ACCEPT, equalTo("application/vnd.hmrc.2.0+json"))
+              .withRequestBody(equalToJson(requestAsJsonString))
+              .willReturn(
+                aResponse()
+                  .withStatus(errorResponse)
+              )
+          )
 
-            val result = connector.submitBalanceRequest(request, grn.value).futureValue
+          val result = connector.submitBalanceRequest(request, grn.value).futureValue
 
-            val response = result.left.value
+          val response = result.left.value
 
-            response.status mustEqual errorResponse
+          response.status mustEqual errorResponse
         }
       }
 
       "must return the HttpResponse for a 5xx" in {
         val errorResponses = Gen.chooseNum(500, 599).suchThat(_ != Status.TOO_MANY_REQUESTS)
 
-        forAll(errorResponses) {
-          errorResponse =>
-            server.stubFor(
-              post(urlEqualTo(submitBalanceRequestUrl(grn.value)))
-                .withHeader(HeaderNames.ACCEPT, equalTo("application/vnd.hmrc.2.0+json"))
-                .withRequestBody(equalToJson(requestAsJsonString))
-                .willReturn(
-                  aResponse()
-                    .withStatus(errorResponse)
-                )
-            )
+        forAll(errorResponses) { errorResponse =>
+          server.stubFor(
+            post(urlEqualTo(submitBalanceRequestUrl(grn.value)))
+              .withHeader(HeaderNames.ACCEPT, equalTo("application/vnd.hmrc.2.0+json"))
+              .withRequestBody(equalToJson(requestAsJsonString))
+              .willReturn(
+                aResponse()
+                  .withStatus(errorResponse)
+              )
+          )
 
-            val result = connector.submitBalanceRequest(request, grn.value).futureValue
+          val result = connector.submitBalanceRequest(request, grn.value).futureValue
 
-            val response = result.left.value
+          val response = result.left.value
 
-            response.status mustEqual errorResponse
+          response.status mustEqual errorResponse
         }
       }
     }
   }
+
 }

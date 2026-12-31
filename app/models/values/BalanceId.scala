@@ -28,14 +28,16 @@ object BalanceId {
   implicit val balanceIdFormat: Format[BalanceId] =
     Json.valueFormat[BalanceId]
 
-  implicit def pathBinder(implicit uuidBinder: PathBindable[UUID]): PathBindable[BalanceId] = new PathBindable[BalanceId] {
+  implicit def pathBinder(implicit uuidBinder: PathBindable[UUID]): PathBindable[BalanceId] =
+    new PathBindable[BalanceId] {
 
-    override def bind(key: String, value: String): Either[String, BalanceId] =
-      for {
-        uuid <- uuidBinder.bind(key, value)
-      } yield BalanceId(uuid)
+      override def bind(key: String, value: String): Either[String, BalanceId] =
+        for {
+          uuid <- uuidBinder.bind(key, value)
+        } yield BalanceId(uuid)
 
-    override def unbind(key: String, value: BalanceId): String =
-      uuidBinder.unbind(key, value.value)
-  }
+      override def unbind(key: String, value: BalanceId): String =
+        uuidBinder.unbind(key, value.value)
+    }
+
 }

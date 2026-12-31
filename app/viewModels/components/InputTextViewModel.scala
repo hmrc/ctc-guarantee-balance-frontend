@@ -23,24 +23,25 @@ sealed trait InputTextViewModel
 object InputTextViewModel {
 
   case class OrdinaryTextInput(
-    heading: String
+      heading: String
   ) extends InputTextViewModel
 
   case class TextInputWithStatementHeading(
-    heading: String,
-    label: String,
-    additionalHtml: Html
+      heading: String,
+      label: String,
+      additionalHtml: Html
   ) extends InputTextViewModel
       with AdditionalHtmlViewModel
 
   case class AddressTextInput(
-    label: String
+      label: String
   ) extends InputTextViewModel
 
   case class TextInputWithHiddenLabel(
-    heading: String,
-    caption: Option[String] = None,
-    additionalHtml: Html
+      heading: String,
+      caption: Option[String] = None,
+      additionalHtml: Html
   ) extends InputTextViewModel
       with AdditionalHtmlViewModel
+
 }

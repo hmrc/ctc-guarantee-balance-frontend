@@ -126,4 +126,5 @@ class GuaranteeReferenceNumberControllerSpec extends SpecBase with AppWithDefaul
       redirectLocation(result).value mustEqual routes.SessionExpiredController.onPageLoad().url
     }
   }
+
 }

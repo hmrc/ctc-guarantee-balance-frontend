@@ -32,31 +32,41 @@ class AccessCodeFormProviderSpec extends StringFieldBehaviours {
 
     val fieldName = "value"
 
-    behave like fieldThatBindsValidData(
-      form = form,
-      fieldName = fieldName,
-      validDataGenerator = stringsWithMaxLength(accessCodeLength)
+    behave.like(
+      fieldThatBindsValidData(
+        form = form,
+        fieldName = fieldName,
+        validDataGenerator = stringsWithMaxLength(accessCodeLength)
+      )
     )
 
-    behave like fieldWithMaxLength(form = form,
-                                   fieldName = fieldName,
-                                   maxLength = accessCodeLength,
-                                   lengthError = FormError(fieldName, lengthKey, Seq(accessCodeLength))
+    behave.like(
+      fieldWithMaxLength(
+        form = form,
+        fieldName = fieldName,
+        maxLength = accessCodeLength,
+        lengthError = FormError(fieldName, lengthKey, Seq(accessCodeLength))
+      )
     )
 
-    behave like mandatoryField(
-      form = form,
-      fieldName = fieldName,
-      requiredError = FormError(fieldName, requiredKey)
+    behave.like(
+      mandatoryField(
+        form = form,
+        fieldName = fieldName,
+        requiredError = FormError(fieldName, requiredKey)
+      )
     )
 
-    behave like fieldThatDoesNotBindInvalidData(
-      form = form,
-      fieldName = fieldName,
-      alphaNumericRegex,
-      accessCodeLength,
-      invalidKey = invalidKey
+    behave.like(
+      fieldThatDoesNotBindInvalidData(
+        form = form,
+        fieldName = fieldName,
+        alphaNumericRegex,
+        accessCodeLength,
+        invalidKey = invalidKey
+      )
     )
 
   }
+
 }

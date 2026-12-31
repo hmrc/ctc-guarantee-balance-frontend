@@ -37,26 +37,22 @@ class ErrorHandlerSpec extends SpecBase with OptionValues {
     redirectLocation(result).value mustEqual controllers.routes.ErrorController.notFound().url
   }
 
-  "must redirect to BadRequest page when given a client error (400-499)" in {
+  "must redirect to BadRequest page when given a client error (400-499)" in
+    forAll(Gen.choose(400, 499).suchThat(_ != 404)) { clientErrorCode =>
+      val result: Future[Result] = handler.onClientError(fakeRequest, clientErrorCode)
 
-    forAll(Gen.choose(400, 499).suchThat(_ != 404)) {
-      clientErrorCode =>
-        val result: Future[Result] = handler.onClientError(fakeRequest, clientErrorCode)
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual controllers.routes.ErrorController.badRequest().url
+      status(result) mustEqual SEE_OTHER
+      redirectLocation(result).value mustEqual controllers.routes.ErrorController.badRequest().url
     }
-  }
 
-  "must redirect to TechnicalDifficulties page when given any other error" in {
+  "must redirect to TechnicalDifficulties page when given any other error" in
+    forAll(Gen.choose(500, 599)) { serverErrorCode =>
+      val result: Future[Result] = handler.onClientError(fakeRequest, serverErrorCode)
 
-    forAll(Gen.choose(500, 599)) {
-      serverErrorCode =>
-        val result: Future[Result] = handler.onClientError(fakeRequest, serverErrorCode)
-
-        status(result) mustEqual SEE_OTHER
-        redirectLocation(result).value mustEqual controllers.routes.ErrorController.technicalDifficulties().url
+      status(result) mustEqual SEE_OTHER
+      redirectLocation(result).value mustEqual controllers.routes.ErrorController.technicalDifficulties().url
     }
-  }
+
 }
+
 // scalastyle:on magic.number

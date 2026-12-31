@@ -28,47 +28,53 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 // scalastyle:off no.whitespace.after.left.bracket
-class SpecificDataRequiredActionImpl @Inject() (implicit val ec: ExecutionContext) extends SpecificDataRequiredActionProvider {
+class SpecificDataRequiredActionImpl @Inject() (implicit val ec: ExecutionContext)
+    extends SpecificDataRequiredActionProvider {
 
   override def getFirst[T1](
-    page: Gettable[T1]
+      page: Gettable[T1]
   )(implicit rds: Reads[T1]): ActionRefiner[
     DataRequest,
     SpecificDataRequestProvider1[T1]#SpecificDataRequest
   ] = new SpecificDataRequiredAction1(page)
 
   override def getSecond[T1, T2](
-    page: Gettable[T2]
+      page: Gettable[T2]
   )(implicit rds: Reads[T2]): ActionRefiner[
     SpecificDataRequestProvider1[T1]#SpecificDataRequest,
     SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest
   ] = new SpecificDataRequiredAction2(page)
+
 }
 
 trait SpecificDataRequiredActionProvider {
 
   def apply[T1](
-    page: Gettable[T1]
-  )(implicit rds: Reads[T1]): ActionRefiner[DataRequest, SpecificDataRequestProvider1[T1]#SpecificDataRequest] = getFirst(page)
+      page: Gettable[T1]
+  )(implicit rds: Reads[T1]): ActionRefiner[DataRequest, SpecificDataRequestProvider1[T1]#SpecificDataRequest] =
+    getFirst(page)
 
   def getFirst[T1](
-    page: Gettable[T1]
+      page: Gettable[T1]
   )(implicit rds: Reads[T1]): ActionRefiner[
     DataRequest,
     SpecificDataRequestProvider1[T1]#SpecificDataRequest
   ]
 
   def getSecond[T1, T2](
-    page: Gettable[T2]
+      page: Gettable[T2]
   )(implicit rds: Reads[T2]): ActionRefiner[
     SpecificDataRequestProvider1[T1]#SpecificDataRequest,
     SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest
   ]
+
 }
 
 trait SpecificDataRequiredAction extends Logging {
 
-  def getPage[T, R](userAnswers: UserAnswers, page: Gettable[T])(block: T => R)(implicit rds: Reads[T]): Future[Either[Result, R]] =
+  def getPage[T, R](userAnswers: UserAnswers, page: Gettable[T])(
+      block: T => R
+  )(implicit rds: Reads[T]): Future[Either[Result, R]] =
     Future.successful {
       userAnswers.get(page) match {
         case Some(value) =>
@@ -78,10 +84,11 @@ trait SpecificDataRequiredAction extends Logging {
           Left(Redirect(controllers.routes.SessionExpiredController.onPageLoad()))
       }
     }
+
 }
 
 class SpecificDataRequiredAction1[T1](
-  page: Gettable[T1]
+    page: Gettable[T1]
 )(implicit val executionContext: ExecutionContext, rds: Reads[T1])
     extends ActionRefiner[
       DataRequest,
@@ -90,21 +97,21 @@ class SpecificDataRequiredAction1[T1](
     with SpecificDataRequiredAction {
 
   override protected def refine[A](
-    request: DataRequest[A]
+      request: DataRequest[A]
   ): Future[Either[Result, SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]]] =
-    getPage(request.userAnswers, page) {
-      value =>
-        new SpecificDataRequestProvider1[T1].SpecificDataRequest(
-          request = request,
-          internalId = request.internalId,
-          userAnswers = request.userAnswers,
-          arg = value
-        )
+    getPage(request.userAnswers, page) { value =>
+      new SpecificDataRequestProvider1[T1].SpecificDataRequest(
+        request = request,
+        internalId = request.internalId,
+        userAnswers = request.userAnswers,
+        arg = value
+      )
     }
+
 }
 
 class SpecificDataRequiredAction2[T1, T2](
-  page: Gettable[T2]
+    page: Gettable[T2]
 )(implicit val executionContext: ExecutionContext, rds: Reads[T2])
     extends ActionRefiner[
       SpecificDataRequestProvider1[T1]#SpecificDataRequest,
@@ -113,16 +120,17 @@ class SpecificDataRequiredAction2[T1, T2](
     with SpecificDataRequiredAction {
 
   override protected def refine[A](
-    request: SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]
+      request: SpecificDataRequestProvider1[T1]#SpecificDataRequest[A]
   ): Future[Either[Result, SpecificDataRequestProvider2[T1, T2]#SpecificDataRequest[A]]] =
-    getPage(request.userAnswers, page) {
-      value =>
-        new SpecificDataRequestProvider2[T1, T2].SpecificDataRequest(
-          request = request,
-          internalId = request.internalId,
-          userAnswers = request.userAnswers,
-          arg = (request.arg, value)
-        )
+    getPage(request.userAnswers, page) { value =>
+      new SpecificDataRequestProvider2[T1, T2].SpecificDataRequest(
+        request = request,
+        internalId = request.internalId,
+        userAnswers = request.userAnswers,
+        arg = (request.arg, value)
+      )
     }
+
 }
+
 // scalastyle:on no.whitespace.after.left.bracket

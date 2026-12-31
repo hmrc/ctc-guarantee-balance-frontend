@@ -63,11 +63,12 @@ class TestOnlyInputControllerSpec extends ItSpecBase {
         val data = sessionRepository.get("test-only").futureValue
 
         data.get.data mustEqual Json.parse("""
-            |{
-            |  "testOnlyInput" : "GB000142"
-            |}
-            |""".stripMargin)
+                                             |{
+                                             |  "testOnlyInput" : "GB000142"
+                                             |}
+                                             |""".stripMargin)
       }
     }
   }
+
 }

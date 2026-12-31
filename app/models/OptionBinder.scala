@@ -30,6 +30,7 @@ object OptionBinder {
           right => Right(Some(right))
         )
 
-    def unbind(key: String, value: Option[T]): String = value map (_.toString) getOrElse ""
+    def unbind(key: String, value: Option[T]): String = value.map(_.toString).getOrElse("")
   }
+
 }

@@ -29,27 +29,24 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class StartController @Inject() (
-  override val messagesApi: MessagesApi,
-  sessionRepository: SessionRepository,
-  updateSession: ReferralActionProvider,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  dateTimeService: DateTimeService
+    override val messagesApi: MessagesApi,
+    sessionRepository: SessionRepository,
+    updateSession: ReferralActionProvider,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport {
 
-  def start(referral: Option[Referral]): Action[AnyContent] = (updateSession(referral) andThen actions.getData).async {
-    implicit request =>
-      sessionRepository.set(UserAnswers(request.internalId, Json.obj(), dateTimeService.now)) map {
-        _ => redirect
-      }
-  }
+  def start(referral: Option[Referral]): Action[AnyContent] =
+    updateSession(referral).andThen(actions.getData).async { implicit request =>
+      sessionRepository.set(UserAnswers(request.internalId, Json.obj(), dateTimeService.now)).map(_ => redirect)
+    }
 
-  def startAgain(): Action[AnyContent] = actions.requireData {
-    _ => redirect
-  }
+  def startAgain(): Action[AnyContent] = actions.requireData(_ => redirect)
 
   private def redirect: Result =
     Redirect(controllers.routes.GuaranteeReferenceNumberController.onPageLoad(NormalMode))
+
 }

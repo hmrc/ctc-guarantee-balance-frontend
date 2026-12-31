@@ -30,9 +30,9 @@ import org.mongodb.scala._
 
 @Singleton
 class SessionRepository @Inject() (
-  mongoComponent: MongoComponent,
-  config: FrontendAppConfig,
-  dateTimeService: DateTimeService
+    mongoComponent: MongoComponent,
+    config: FrontendAppConfig,
+    dateTimeService: DateTimeService
 )(implicit ec: ExecutionContext, sensitiveFormats: SensitiveFormats)
     extends PlayMongoRepository[UserAnswers](
       mongoComponent = mongoComponent,
@@ -49,7 +49,11 @@ class SessionRepository @Inject() (
 
   def get(id: String): Future[Option[UserAnswers]] =
     collection
-      .findOneAndUpdate(Filters.eq("_id", id), Updates.set("lastUpdated", dateTimeService.now), FindOneAndUpdateOptions().upsert(false))
+      .findOneAndUpdate(
+        Filters.eq("_id", id),
+        Updates.set("lastUpdated", dateTimeService.now),
+        FindOneAndUpdateOptions().upsert(false)
+      )
       .toFutureOption()
 
   def set(userAnswers: UserAnswers): Future[Boolean] = {
@@ -61,4 +65,5 @@ class SessionRepository @Inject() (
       .toFuture()
       .map(_.wasAcknowledged())
   }
+
 }

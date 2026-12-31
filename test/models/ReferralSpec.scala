@@ -97,16 +97,12 @@ class ReferralSpec extends SpecBase {
     }
   }
 
-  "must not bind invalid query" in {
+  "must not bind invalid query" in
     forAll(
-      arbitrary[String].suchThat(
-        x => !Referral.values.map(_.toString).contains(x)
-      )
-    ) {
-      str =>
-        Referral.queryStringBinder.bind(referralKey, Map(referralKey -> Seq(str))).value.left.value mustEqual
-          s"Invalid Referral Type: ${str.toLowerCase}"
+      arbitrary[String].suchThat(x => !Referral.values.map(_.toString).contains(x))
+    ) { str =>
+      Referral.queryStringBinder.bind(referralKey, Map(referralKey -> Seq(str))).value.left.value mustEqual
+        s"Invalid Referral Type: ${str.toLowerCase}"
     }
-  }
 
 }

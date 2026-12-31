@@ -30,14 +30,15 @@ class BalanceRequestSpec extends SpecBase {
       val request = BalanceRequest(AccessCode(value))
 
       val expectedResult = Json.parse(s"""
-          |{
-          |  "accessCode" : "$value"
-          |}
-          |""".stripMargin)
+                                         |{
+                                         |  "accessCode" : "$value"
+                                         |}
+                                         |""".stripMargin)
 
       val result = Json.toJson(request)
 
       result.mustEqual(expectedResult)
     }
   }
+
 }

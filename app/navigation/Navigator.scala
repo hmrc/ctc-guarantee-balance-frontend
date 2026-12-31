@@ -41,4 +41,5 @@ class Navigator @Inject() () {
     case CheckMode =>
       checkRoutes(page)(userAnswers)
   }
+
 }
