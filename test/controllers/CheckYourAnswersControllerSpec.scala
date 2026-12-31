@@ -102,4 +102,5 @@ class CheckYourAnswersControllerSpec extends SpecBase with AppWithDefaultMockFix
       verify(mockGuaranteeBalanceService).submitBalanceRequest()(any(), any())
     }
   }
+
 }

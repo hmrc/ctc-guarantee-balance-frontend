@@ -31,13 +31,13 @@ class PostResponseSpec extends SpecBase {
 
     "deserialize from JSON" in {
       val json = Json.parse("""
-          |{
-          |  "response" : {
-          |    "balance" : 3.14,
-          |    "currency" : "EUR"
-          |  }
-          |}
-          |""".stripMargin)
+                              |{
+                              |  "response" : {
+                              |    "balance" : 3.14,
+                              |    "currency" : "EUR"
+                              |  }
+                              |}
+                              |""".stripMargin)
 
       val expectedResult = {
         val balanceRequestSuccess = BalanceRequestSuccess(BigDecimal(3.14), Some(CurrencyCode("EUR")))
@@ -56,10 +56,10 @@ class PostResponseSpec extends SpecBase {
       val uuid = "22b9899e-24ee-48e6-a189-97d1f45391c4"
 
       val json = Json.parse(s"""
-          |{
-          |  "balanceId" : "$uuid"
-          |}
-          |""".stripMargin)
+                               |{
+                               |  "balanceId" : "$uuid"
+                               |}
+                               |""".stripMargin)
 
       val expectedResult = {
         val balanceId = BalanceId(UUID.fromString(uuid))
@@ -76,20 +76,20 @@ class PostResponseSpec extends SpecBase {
 
     "deserialize from JSON" in {
       val json = Json.parse("""
-          |{
-          |  "code" : "ERR123",
-          |  "message" : "Some error message",
-          |  "response" : {
-          |    "errors" : [
-          |      {
-          |        "errorType" : 14,
-          |        "errorPointer" : "GRR(1).GQY(1).Query identifier",
-          |        "errorReason" : "R261"
-          |      }
-          |    ]
-          |  }
-          |}
-          |""".stripMargin)
+                              |{
+                              |  "code" : "ERR123",
+                              |  "message" : "Some error message",
+                              |  "response" : {
+                              |    "errors" : [
+                              |      {
+                              |        "errorType" : 14,
+                              |        "errorPointer" : "GRR(1).GQY(1).Query identifier",
+                              |        "errorReason" : "R261"
+                              |      }
+                              |    ]
+                              |  }
+                              |}
+                              |""".stripMargin)
 
       val expectedResult = PostBalanceRequestFunctionalErrorResponse(
         code = "ERR123",
@@ -117,15 +117,15 @@ class PostResponseSpec extends SpecBase {
       val balanceId = "22b9899e-24ee-48e6-a189-97d1f45391c4"
 
       val json = Json.parse(s"""
-           |{
-           |  "request": {
-           |    "balanceId": "$balanceId",
-           |    "taxIdentifier": "tax-id-123",
-           |    "guaranteeReference": "guarantee-ref-123",
-           |    "requestedAt": "2024-09-18T10:15:30Z"
-           |  }
-           |}
-           |""".stripMargin)
+                               |{
+                               |  "request": {
+                               |    "balanceId": "$balanceId",
+                               |    "taxIdentifier": "tax-id-123",
+                               |    "guaranteeReference": "guarantee-ref-123",
+                               |    "requestedAt": "2024-09-18T10:15:30Z"
+                               |  }
+                               |}
+                               |""".stripMargin)
 
       val expectedResult = GetBalanceRequestResponse(
         PendingBalanceRequest(
@@ -143,4 +143,5 @@ class PostResponseSpec extends SpecBase {
       result.get.mustEqual(expectedResult)
     }
   }
+
 }

@@ -29,8 +29,8 @@ import scala.util.Try
 sealed trait BalanceRequestResponse
 
 case class BalanceRequestSuccess(
-  balance: BigDecimal,
-  currency: Option[CurrencyCode]
+    balance: BigDecimal,
+    currency: Option[CurrencyCode]
 ) extends BalanceRequestResponse {
 
   def formatForDisplay: String =
@@ -41,10 +41,9 @@ case class BalanceRequestSuccess(
       }
       formatter.format(balance)
     }.getOrElse {
-      currency.fold(s"$balance")(
-        x => s"${x.value}$balance"
-      )
+      currency.fold(s"$balance")(x => s"${x.value}$balance")
     }
+
 }
 
 case class BadRequestResponse(code: String, message: String)
@@ -56,7 +55,7 @@ object BadRequestResponse {
 case class BalanceRequestPending(balanceId: BalanceId) extends BalanceRequestResponse
 
 case class BalanceRequestNotMatched(errorPointer: String) extends BalanceRequestResponse
-case object BalanceRequestUnsupportedGuaranteeType extends BalanceRequestResponse
+case object BalanceRequestUnsupportedGuaranteeType        extends BalanceRequestResponse
 
 case class BalanceRequestPendingExpired(balanceId: BalanceId) extends BalanceRequestResponse
 
@@ -65,7 +64,7 @@ case object BalanceRequestRateLimit extends BalanceRequestResponse
 case object BalanceRequestSessionExpired extends BalanceRequestResponse
 
 case class BalanceRequestFunctionalError(
-  errors: NonEmptyList[FunctionalError]
+    errors: NonEmptyList[FunctionalError]
 ) extends BalanceRequestResponse
 
 object BalanceRequestResponse extends CommonFormats {
@@ -76,9 +75,8 @@ object BalanceRequestResponse extends CommonFormats {
   implicit lazy val balanceRequestFunctionalErrorFormat: Reads[BalanceRequestFunctionalError] =
     Json.reads[BalanceRequestFunctionalError]
 
-  implicit val reads: Reads[BalanceRequestResponse] = Reads[BalanceRequestResponse](
-    value =>
-      balanceRequestSuccessFormat.reads(value) orElse
-        balanceRequestFunctionalErrorFormat.reads(value)
+  implicit val reads: Reads[BalanceRequestResponse] = Reads[BalanceRequestResponse](value =>
+    balanceRequestSuccessFormat.reads(value).orElse(balanceRequestFunctionalErrorFormat.reads(value))
   )
+
 }

@@ -34,19 +34,19 @@ class AccessCodeViewSpec extends InputTextViewBehaviours[String] {
 
   override val prefix: String = "accessCode"
 
-  implicit override val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaNumStr)
+  override implicit val arbitraryT: Arbitrary[String] = Arbitrary(Gen.alphaNumStr)
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithBackLink()
+  behave.like(pageWithBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithContent("p", "This is set up by the Principal and works just like a bank PIN code.")
+  behave.like(pageWithContent("p", "This is set up by the Principal and works just like a bank PIN code."))
 
-  behave like pageWithHint("The code will be 4 characters long, like 0000 or X9X9.")
+  behave.like(pageWithHint("The code will be 4 characters long, like 0000 or X9X9."))
 
-  behave like pageWithInputText(Some(InputSize.Width5), "password")
+  behave.like(pageWithInputText(Some(InputSize.Width5), "password"))
 
-  behave like pageWithContinueButton("Continue")
+  behave.like(pageWithContinueButton("Continue"))
 }

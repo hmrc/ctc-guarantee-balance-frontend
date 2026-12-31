@@ -27,32 +27,26 @@ trait CheckYourAnswersViewBehaviours extends SummaryListViewBehaviours with Gene
 
   def viewWithSections(sections: Seq[Section]): HtmlFormat.Appendable
 
-  override def summaryLists: Seq[SummaryList] = sections.map(
-    section => SummaryList(section.rows)
-  )
+  override def summaryLists: Seq[SummaryList] = sections.map(section => SummaryList(section.rows))
 
   def pageWithCheckYourAnswers(): Unit = {
 
-    behave like pageWithSummaryLists()
+    behave.like(pageWithSummaryLists())
 
     "page with check your answers" - {
 
-      "must render section titles when rows are non-empty" - {
-        sections.foreach(_.sectionTitle.map {
-          sectionTitle =>
-            behave like pageWithContent("h2", sectionTitle)
-        })
-      }
+      "must render section titles when rows are non-empty" -
+        sections.foreach(_.sectionTitle.map(sectionTitle => behave.like(pageWithContent("h2", sectionTitle))))
 
       "must not render section titles when rows are empty" - {
         val emptySections = sections.map(_.copy(rows = Nil))
         val view          = viewWithSections(emptySections)
         val doc           = parseView(view)
-        emptySections.foreach(_.sectionTitle.map {
-          sectionTitle =>
-            behave like pageWithoutContent(doc, "h2", sectionTitle)
-        })
+        emptySections.foreach(
+          _.sectionTitle.map(sectionTitle => behave.like(pageWithoutContent(doc, "h2", sectionTitle)))
+        )
       }
     }
   }
+
 }

@@ -24,9 +24,8 @@ trait ErrorSummaryViewBehaviours[T] extends AnyFreeSpec {
 
   def pageWithErrorSummary(): Unit =
     "when rendered with an error" - {
-      "must show an error summary" in {
+      "must show an error summary" in
         assertRenderedByClass(docWithError(), "govuk-error-summary")
-      }
 
       "must show an error in the value field's label" in {
         val errorSpan = docWithError().getElementsByClass("govuk-error-message").first
@@ -35,7 +34,7 @@ trait ErrorSummaryViewBehaviours[T] extends AnyFreeSpec {
     }
 
   def pageWithoutErrorSummary(document: Document = doc): Unit =
-    "must not render an error summary" in {
+    "must not render an error summary" in
       assertNotRenderedByClass(document, "govuk-error-summary")
-    }
+
 }

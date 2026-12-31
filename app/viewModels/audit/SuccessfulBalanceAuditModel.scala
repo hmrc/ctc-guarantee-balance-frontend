@@ -21,18 +21,19 @@ import play.api.libs.json.{JsValue, Json}
 import services.JsonAuditModel
 import viewModels.audit.AuditConstants._
 
-case class SuccessfulBalanceAuditModel(guaranteeReferenceNumber: String,
-                                       accessCode: String,
-                                       internalId: String,
-                                       dateTime: LocalDateTime,
-                                       status: Int,
-                                       balance: String
+case class SuccessfulBalanceAuditModel(
+    guaranteeReferenceNumber: String,
+    accessCode: String,
+    internalId: String,
+    dateTime: LocalDateTime,
+    status: Int,
+    balance: String
 ) extends JsonAuditModel {
 
   override val auditType: String = AUDIT_TYPE_GUARANTEE_BALANCE_SUBMISSION
 
   override val detail: JsValue = Json.obj(
-    AUDIT_FIELD_EORI_NUMBER    -> "-", // EORI is not captured in P5 but remains part of the pre-existing audit structure from P4
+    AUDIT_FIELD_EORI_NUMBER -> "-", // EORI is not captured in P5 but remains part of the pre-existing audit structure from P4
     AUDIT_FIELD_GRN_NUMBER     -> guaranteeReferenceNumber,
     AUDIT_FIELD_ACCESS_CODE    -> accessCode,
     AUDIT_FIELD_GG_INTERNAL_ID -> internalId,
@@ -40,16 +41,19 @@ case class SuccessfulBalanceAuditModel(guaranteeReferenceNumber: String,
     AUDIT_FIELD_STATUS         -> status,
     AUDIT_FIELD_BALANCE        -> balance
   )
+
 }
 
 object SuccessfulBalanceAuditModel {
 
-  def apply(guaranteeReferenceNumber: String,
-            accessCode: String,
-            internalId: String,
-            dateTime: LocalDateTime,
-            status: Int,
-            balance: String
+  def apply(
+      guaranteeReferenceNumber: String,
+      accessCode: String,
+      internalId: String,
+      dateTime: LocalDateTime,
+      status: Int,
+      balance: String
   ): SuccessfulBalanceAuditModel =
     new SuccessfulBalanceAuditModel(guaranteeReferenceNumber, accessCode, internalId, dateTime, status, balance)
+
 }

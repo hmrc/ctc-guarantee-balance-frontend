@@ -24,13 +24,11 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import scala.concurrent.Future
 
 class KeepAliveController @Inject() (
-  val controllerComponents: MessagesControllerComponents
+    val controllerComponents: MessagesControllerComponents
 ) extends FrontendBaseController
     with I18nSupport {
 
   def keepAlive: Action[AnyContent] =
-    Action.async {
-      _ =>
-        Future.successful(NoContent)
-    }
+    Action.async(_ => Future.successful(NoContent))
+
 }

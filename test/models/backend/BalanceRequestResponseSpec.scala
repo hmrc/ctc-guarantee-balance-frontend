@@ -102,19 +102,15 @@ class BalanceRequestResponseSpec extends SpecBase {
         }
       }
 
-      "must prepend currency code to balance for invalid currency codes" in {
-
-        forAll(arbitrary[String].suchThat(
-                 x => !Currency.getAvailableCurrencies.contains(x)
-               ),
-               arbitrary[BigDecimal]
-        ) {
+      "must prepend currency code to balance for invalid currency codes" in
+        forAll(arbitrary[String].suchThat(x => !Currency.getAvailableCurrencies.contains(x)), arbitrary[BigDecimal]) {
           (invalidCurrencyCode, amount) =>
             val balance = BalanceRequestSuccess(amount, Some(CurrencyCode(invalidCurrencyCode)))
             balance.formatForDisplay mustEqual s"$invalidCurrencyCode$amount"
         }
-      }
     }
   }
+
 }
+
 // scalastyle:off magic.number

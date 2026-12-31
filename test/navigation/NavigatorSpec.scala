@@ -34,35 +34,28 @@ class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generato
 
       val mode: Mode = NormalMode
 
-      "must go from GRN page to Access code page" in {
-
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(GuaranteeReferenceNumberPage, mode, answers)
-              .mustEqual(routes.AccessCodeController.onPageLoad(mode))
+      "must go from GRN page to Access code page" in
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(GuaranteeReferenceNumberPage, mode, answers)
+            .mustEqual(routes.AccessCodeController.onPageLoad(mode))
         }
-      }
 
-      "must go from Access code page to Check your answers page" in {
-
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(AccessCodePage, mode, answers)
-              .mustEqual(routes.CheckYourAnswersController.onPageLoad())
+      "must go from Access code page to Check your answers page" in
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(AccessCodePage, mode, answers)
+            .mustEqual(routes.CheckYourAnswersController.onPageLoad())
         }
-      }
 
       "must go from a page that doesn't exist in the route map to start of journey (i.e. EORI page)" in {
 
         case object UnknownPage extends Page
 
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(UnknownPage, mode, answers)
-              .mustEqual(routes.StartController.startAgain())
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(UnknownPage, mode, answers)
+            .mustEqual(routes.StartController.startAgain())
         }
       }
     }
@@ -71,38 +64,32 @@ class NavigatorSpec extends SpecBase with ScalaCheckPropertyChecks with Generato
 
       val mode: Mode = CheckMode
 
-      "must go from GRN page to CYA page" in {
-
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(GuaranteeReferenceNumberPage, mode, answers)
-              .mustEqual(routes.CheckYourAnswersController.onPageLoad())
+      "must go from GRN page to CYA page" in
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(GuaranteeReferenceNumberPage, mode, answers)
+            .mustEqual(routes.CheckYourAnswersController.onPageLoad())
         }
-      }
 
-      "must go from Access code page to CYA page" in {
-
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(AccessCodePage, mode, answers)
-              .mustEqual(routes.CheckYourAnswersController.onPageLoad())
+      "must go from Access code page to CYA page" in
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(AccessCodePage, mode, answers)
+            .mustEqual(routes.CheckYourAnswersController.onPageLoad())
         }
-      }
 
       "must go from a page that doesn't exist in the route map to CheckYourAnswers" in {
 
         case object UnknownPage extends Page
 
-        forAll(arbitrary[UserAnswers]) {
-          answers =>
-            navigator
-              .nextPage(UnknownPage, mode, answers)
-              .mustEqual(routes.CheckYourAnswersController.onPageLoad())
+        forAll(arbitrary[UserAnswers]) { answers =>
+          navigator
+            .nextPage(UnknownPage, mode, answers)
+            .mustEqual(routes.CheckYourAnswersController.onPageLoad())
         }
       }
 
     }
   }
+
 }

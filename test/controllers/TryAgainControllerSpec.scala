@@ -39,7 +39,8 @@ import scala.concurrent.Future
 
 class TryAgainControllerSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaCheckPropertyChecks {
 
-  private val mockGuaranteeBalanceResponseHandler: GuaranteeBalanceResponseHandler = mock[GuaranteeBalanceResponseHandler]
+  private val mockGuaranteeBalanceResponseHandler: GuaranteeBalanceResponseHandler =
+    mock[GuaranteeBalanceResponseHandler]
 
   override protected def applicationBuilder(): GuiceApplicationBuilder =
     super
@@ -73,22 +74,20 @@ class TryAgainControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
             view(None)(request, messages).toString
         }
 
-        "when BalanceIdPage is populated" in {
-          forAll(arbitrary[UUID]) {
-            uuid =>
-              val userAnswers = emptyUserAnswers.setValue(BalanceIdPage, BalanceId(uuid))
-              setExistingUserAnswers(userAnswers)
+        "when BalanceIdPage is populated" in
+          forAll(arbitrary[UUID]) { uuid =>
+            val userAnswers = emptyUserAnswers.setValue(BalanceIdPage, BalanceId(uuid))
+            setExistingUserAnswers(userAnswers)
 
-              val request = FakeRequest(GET, routes.TryAgainController.onPageLoad().url)
-              val view    = injector.instanceOf[TryAgainView]
-              val result  = route(app, request).value
+            val request = FakeRequest(GET, routes.TryAgainController.onPageLoad().url)
+            val view    = injector.instanceOf[TryAgainView]
+            val result  = route(app, request).value
 
-              status(result) mustEqual OK
+            status(result) mustEqual OK
 
-              contentAsString(result) mustEqual
-                view(Some(uuid))(request, messages).toString
+            contentAsString(result) mustEqual
+              view(Some(uuid))(request, messages).toString
           }
-        }
       }
     }
 
@@ -118,4 +117,5 @@ class TryAgainControllerSpec extends SpecBase with AppWithDefaultMockFixtures wi
       }
     }
   }
+
 }

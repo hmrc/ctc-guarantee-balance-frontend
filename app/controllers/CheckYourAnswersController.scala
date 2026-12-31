@@ -30,26 +30,25 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class CheckYourAnswersController @Inject() (
-  override val messagesApi: MessagesApi,
-  actions: Actions,
-  val controllerComponents: MessagesControllerComponents,
-  guaranteeBalanceService: GuaranteeBalanceService,
-  viewModelProvider: CheckYourAnswersViewModelProvider,
-  responseHandler: GuaranteeBalanceResponseHandler,
-  view: CheckYourAnswersView
+    override val messagesApi: MessagesApi,
+    actions: Actions,
+    val controllerComponents: MessagesControllerComponents,
+    guaranteeBalanceService: GuaranteeBalanceService,
+    viewModelProvider: CheckYourAnswersViewModelProvider,
+    responseHandler: GuaranteeBalanceResponseHandler,
+    view: CheckYourAnswersView
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController
     with I18nSupport
     with Logging {
 
-  def onPageLoad(): Action[AnyContent] = actions.requireData {
-    implicit request =>
-      val viewModel = viewModelProvider(request.userAnswers)
-      Ok(view(Seq(viewModel.section)))
+  def onPageLoad(): Action[AnyContent] = actions.requireData { implicit request =>
+    val viewModel = viewModelProvider(request.userAnswers)
+    Ok(view(Seq(viewModel.section)))
   }
 
-  def onSubmit(): Action[AnyContent] = actions.requireData.async {
-    implicit request =>
-      guaranteeBalanceService.submitBalanceRequest().flatMap(responseHandler.processResponse(_))
+  def onSubmit(): Action[AnyContent] = actions.requireData.async { implicit request =>
+    guaranteeBalanceService.submitBalanceRequest().flatMap(responseHandler.processResponse(_))
   }
+
 }

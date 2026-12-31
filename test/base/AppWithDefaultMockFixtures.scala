@@ -27,7 +27,7 @@ import org.scalatestplus.play.guice.{GuiceFakeApplicationFactory, GuiceOneAppPer
 import play.api.Application
 import play.api.i18n.{Messages, MessagesApi}
 import play.api.inject.guice.GuiceApplicationBuilder
-import play.api.inject.{bind, Injector}
+import play.api.inject.{Injector, bind}
 import play.api.mvc.Call
 import repositories.SessionRepository
 import services.{AuditService, GuaranteeBalanceService}
@@ -62,11 +62,11 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
   protected val onwardRoute: Call        = Call("GET", "/foo")
   protected val fakeNavigator: Navigator = new FakeNavigator(onwardRoute)
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     applicationBuilder()
       .build()
 
-  protected def setExistingUserAnswers(userAnswers: UserAnswers): Unit         = setExistingUserAnswers(Some(userAnswers))
+  protected def setExistingUserAnswers(userAnswers: UserAnswers): Unit = setExistingUserAnswers(Some(userAnswers))
   protected def setExistingUserAnswers(userAnswers: Option[UserAnswers]): Unit = setUserAnswers(userAnswers)
 
   protected def setNoExistingUserAnswers(): Unit = setUserAnswers(None)
@@ -87,4 +87,5 @@ trait AppWithDefaultMockFixtures extends BeforeAndAfterEach with GuiceOneAppPerS
 
   protected def applicationBuilder(): GuiceApplicationBuilder =
     defaultApplicationBuilder()
+
 }

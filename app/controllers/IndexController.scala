@@ -24,12 +24,13 @@ import uk.gov.hmrc.play.bootstrap.frontend.controller.FrontendBaseController
 import javax.inject.Inject
 
 class IndexController @Inject() (
-  override val messagesApi: MessagesApi,
-  val controllerComponents: MessagesControllerComponents
+    override val messagesApi: MessagesApi,
+    val controllerComponents: MessagesControllerComponents
 ) extends FrontendBaseController
     with I18nSupport {
 
   def onPageLoad(referral: Option[Referral]): Action[AnyContent] = Action {
     Redirect(routes.StartController.start(referral = referral))
   }
+
 }

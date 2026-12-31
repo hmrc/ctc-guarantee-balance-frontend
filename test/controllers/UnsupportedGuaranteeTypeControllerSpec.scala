@@ -52,4 +52,5 @@ class UnsupportedGuaranteeTypeControllerSpec extends SpecBase with AppWithDefaul
       }
     }
   }
+
 }

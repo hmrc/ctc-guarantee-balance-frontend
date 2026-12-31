@@ -25,7 +25,14 @@ import play.api.Application
 import play.api.inject.guice.GuiceApplicationBuilder
 import uk.gov.hmrc.http.HeaderCarrier
 
-trait ItSpecBase extends AnyFreeSpec with Matchers with ScalaFutures with GuiceOneServerPerSuite with IntegrationPatience with OptionValues with EitherValues {
+trait ItSpecBase
+    extends AnyFreeSpec
+    with Matchers
+    with ScalaFutures
+    with GuiceOneServerPerSuite
+    with IntegrationPatience
+    with OptionValues
+    with EitherValues {
 
   implicit val hc: HeaderCarrier = HeaderCarrier()
 
@@ -33,7 +40,8 @@ trait ItSpecBase extends AnyFreeSpec with Matchers with ScalaFutures with GuiceO
     new GuiceApplicationBuilder()
       .configure("metrics.enabled" -> false)
 
-  final override def fakeApplication(): Application =
+  override final def fakeApplication(): Application =
     guiceApplicationBuilder()
       .build()
+
 }

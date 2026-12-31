@@ -53,18 +53,21 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
       .find(_.text() == "Accessibility statement")
       .get
 
-    getElementHref(link) mustEqual s"http://localhost:12346/accessibility-statement/check-transit-guarantee-balance?referrerUrl=$path&useServiceNavigation"
+    getElementHref(
+      link
+    ) mustEqual s"http://localhost:12346/accessibility-statement/check-transit-guarantee-balance?referrerUrl=$path&useServiceNavigation"
   }
 
-  "must not render language toggle" in {
+  "must not render language toggle" in
     assertElementDoesNotExist(doc, "hmrc-language-select")
-  }
 
   "must render 'page not working properly' link" in {
     val link = getElementByClass(doc, "hmrc-report-technical-issue")
 
     assertElementContainsText(link, "Is this page not working properly? (opens in new tab)")
-    getElementHref(link) mustEqual s"http://localhost:9250/contact/report-technical-problem?service=CTCTraders&referrerUrl=$path&useServiceNavigation"
+    getElementHref(
+      link
+    ) mustEqual s"http://localhost:9250/contact/report-technical-problem?service=CTCTraders&referrerUrl=$path&useServiceNavigation"
   }
 
   def pageWithTitle(args: Any*): Unit =
@@ -102,9 +105,8 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
     }
 
   def pageWithoutHint(): Unit =
-    "must not render hint" in {
+    "must not render hint" in
       assertElementDoesNotExist(doc, "govuk-hint")
-    }
 
   def pageWithSubmitButton(expectedText: String): Unit =
     pageWithButton("submit", expectedText)
@@ -113,9 +115,7 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
     pageWithButton("continue", expectedText)
 
   private def pageWithButton(id: String, expectedText: String): Unit =
-    pageWithButton(expectedText) {
-      button => assertElementContainsId(button, id)
-    }
+    pageWithButton(expectedText)(button => assertElementContainsId(button, id))
 
   private def pageWithButton(expectedText: String)(additionalAssertions: Element => Assertion*): Unit =
     s"must render $expectedText button" in {
@@ -133,9 +133,8 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
     }
 
   def pageWithoutLink(doc: Document, id: String): Unit =
-    s"must not render link with id $id" in {
+    s"must not render link with id $id" in
       assertNotRenderedById(doc, id)
-    }
 
   def pageWithBackLink(): Unit =
     "must render back link" in {
@@ -145,9 +144,8 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
     }
 
   def pageWithoutBackLink(): Unit =
-    "must not render back link" in {
+    "must not render back link" in
       assertElementDoesNotExist(doc, "govuk-back-link")
-    }
 
   def pageWithContent(tag: String, expectedText: String): Unit =
     pageWithContent(doc, tag, expectedText)
@@ -161,7 +159,12 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
   def pageWithPartialContent(doc: Document, tag: String, expectedText: String): Unit =
     pageWithContent(doc, tag, expectedText, _ `contains` _)
 
-  private def pageWithContent(doc: Document, tag: String, expectedText: String, condition: (String, String) => Boolean): Unit =
+  private def pageWithContent(
+      doc: Document,
+      tag: String,
+      expectedText: String,
+      condition: (String, String) => Boolean
+  ): Unit =
     s"must render $tag with text $expectedText" in {
       val elements = getElementsByTag(doc, tag)
       assertElementExists(elements, element => condition(element.text, expectedText))
@@ -184,11 +187,10 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
     "must render list with links" in {
       val list      = getElementByClass(doc, listClass)
       val listItems = list.getElementsByTag("li")
-      listItems.toList.zipWithIndex.foreach {
-        case (listItem, index) =>
-          val expectedListItem = expectedListItems.toList(index)
-          val link             = listItem.getElementById(expectedListItem._1)
-          assertElementHasLink(link, expectedListItem._2, expectedListItem._3)
+      listItems.toList.zipWithIndex.foreach { case (listItem, index) =>
+        val expectedListItem = expectedListItems.toList(index)
+        val link             = listItem.getElementById(expectedListItem._1)
+        assertElementHasLink(link, expectedListItem._2, expectedListItem._3)
       }
     }
 
@@ -210,4 +212,5 @@ trait ViewBehaviours extends SpecBase with AppWithDefaultMockFixtures with ViewS
       val inputs = getElementsByTag(doc, "input")
       assert(inputs.isEmpty)
     }
+
 }

@@ -31,4 +31,5 @@ trait CommonFormats {
         NonEmptyList.fromListUnsafe,
         _.toList
       )
+
 }

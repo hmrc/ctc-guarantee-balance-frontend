@@ -39,4 +39,5 @@ class UnauthorisedControllerSpec extends SpecBase with AppWithDefaultMockFixture
       contentAsString(result) mustEqual view()(request, messages).toString
     }
   }
+
 }

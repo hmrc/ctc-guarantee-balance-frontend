@@ -35,12 +35,12 @@ class AuditServiceSpec extends SpecBase {
 
   "AuditService" - {
 
-    val mockFrontendAppConfig                                      = mock[FrontendAppConfig]
-    val mockAuditConnector                                         = mock[AuditConnector]
-    val auditService                                               = new AuditService(mockFrontendAppConfig, mockAuditConnector)
-    implicit val hc: HeaderCarrier                                 = HeaderCarrier()
-    implicit val ec: ExecutionContext                              = ExecutionContext.global
-    implicit val request: FakeRequest[?]                           = FakeRequest(GET, "/check-transit-guarantee-balance/balance")
+    val mockFrontendAppConfig            = mock[FrontendAppConfig]
+    val mockAuditConnector               = mock[AuditConnector]
+    val auditService                     = new AuditService(mockFrontendAppConfig, mockAuditConnector)
+    implicit val hc: HeaderCarrier       = HeaderCarrier()
+    implicit val ec: ExecutionContext    = ExecutionContext.global
+    implicit val request: FakeRequest[?] = FakeRequest(GET, "/check-transit-guarantee-balance/balance")
     val extendedDataEventCaptor: ArgumentCaptor[ExtendedDataEvent] = ArgumentCaptor.forClass(classOf[ExtendedDataEvent])
 
     "audit must call sendExtendedEvent exactly once in audit connector if there's an event" in {
@@ -60,4 +60,5 @@ class AuditServiceSpec extends SpecBase {
 
     }
   }
+
 }

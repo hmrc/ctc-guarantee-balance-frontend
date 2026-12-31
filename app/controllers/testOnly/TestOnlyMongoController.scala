@@ -25,22 +25,16 @@ import scala.concurrent.{ExecutionContext, Future}
 import org.mongodb.scala._
 
 class TestOnlyMongoController @Inject() (
-  mongo: MongoComponent,
-  val controllerComponents: MessagesControllerComponents
+    mongo: MongoComponent,
+    val controllerComponents: MessagesControllerComponents
 )(implicit ec: ExecutionContext)
     extends FrontendBaseController {
 
-  def dropMongoCollections(): Action[AnyContent] = Action.async {
-    _ =>
-      val collectionNames: Seq[String] = Seq("user-answers", "locks")
-      Future
-        .sequence(collectionNames.map {
-          collection =>
-            mongo.database.getCollection(collection).drop().toFuture()
-        })
-        .map {
-          _ => Ok
-        }
+  def dropMongoCollections(): Action[AnyContent] = Action.async { _ =>
+    val collectionNames: Seq[String] = Seq("user-answers", "locks")
+    Future
+      .sequence(collectionNames.map(collection => mongo.database.getCollection(collection).drop().toFuture()))
+      .map(_ => Ok)
   }
 
 }

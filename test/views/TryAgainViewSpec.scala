@@ -31,25 +31,27 @@ class TryAgainViewSpec extends FeedbackViewBehaviours {
 
   override val prefix: String = "tryAgain"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithPartialContent("p", s"Wait for 60 seconds - then")
+  behave.like(pageWithPartialContent("p", s"Wait for 60 seconds - then"))
 
-  behave like pageWithLink(
-    "check-details",
-    "check your details are correct and try again",
-    controllers.routes.CheckYourAnswersController.onPageLoad().url
+  behave.like(
+    pageWithLink(
+      "check-details",
+      "check your details are correct and try again",
+      controllers.routes.CheckYourAnswersController.onPageLoad().url
+    )
   )
 
   "when balance ID is not defined" - {
     val view = injector.instanceOf[TryAgainView].apply(None)(fakeRequest, messages)
     val doc  = parseView(view)
-    behave like pageWithNoInput(doc)
+    behave.like(pageWithNoInput(doc))
   }
 
-  behave like pageWithFeedback()
+  behave.like(pageWithFeedback())
 }

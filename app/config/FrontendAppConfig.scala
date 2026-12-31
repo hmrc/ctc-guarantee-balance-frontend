@@ -41,7 +41,8 @@ class FrontendAppConfig @Inject() (configuration: Configuration, service: Servic
   lazy val guaranteeBalanceMaxTimeInSecond: Int = configuration.get[Int]("guaranteeBalanceLookup.maxTimeInSeconds")
   lazy val guaranteeBalanceExpiryTime: Int      = configuration.get[Int]("guaranteeBalanceLookup.expiryTimeInSeconds")
 
-  lazy val languageTranslationEnabled: Boolean = configuration.get[Boolean]("microservice.services.features.welsh-translation")
+  lazy val languageTranslationEnabled: Boolean =
+    configuration.get[Boolean]("microservice.services.features.welsh-translation")
 
   lazy val authUrl: String          = service.baseUrl("auth")
   lazy val loginUrl: String         = configuration.get[String]("urls.login")

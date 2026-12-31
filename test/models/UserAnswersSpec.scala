@@ -78,12 +78,10 @@ class UserAnswersSpec extends SpecBase {
 
     "clear" - {
 
-      "must clear everything" in {
-
+      "must clear everything" in
         forAll(arbitrary[UserAnswers]) {
           _.clear.data mustEqual Json.obj()
         }
-      }
     }
 
     "formats" - {
@@ -99,16 +97,16 @@ class UserAnswersSpec extends SpecBase {
         implicit val format: Format[UserAnswers] = UserAnswers.format(sensitiveFormats)
 
         val json: JsValue = Json.parse(s"""
-             |{
-             |  "_id" : "$userAnswersId",
-             |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
-             |  "lastUpdated" : {
-             |    "$$date" : {
-             |      "$$numberLong" : "1662546803472"
-             |    }
-             |  }
-             |}
-             |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$userAnswersId",
+                                          |  "data" : "T+FWrvLPJMKyRZ1aoW8rdZmETyL89CdpWxaog0joG6B/hxCF",
+                                          |  "lastUpdated" : {
+                                          |    "$$date" : {
+                                          |      "$$numberLong" : "1662546803472"
+                                          |    }
+                                          |  }
+                                          |}
+                                          |""".stripMargin)
 
         "read correctly" in {
           val result = json.as[UserAnswers]
@@ -126,16 +124,16 @@ class UserAnswersSpec extends SpecBase {
         implicit val format: Format[UserAnswers] = UserAnswers.format(sensitiveFormats)
 
         val json: JsValue = Json.parse(s"""
-             |{
-             |  "_id" : "$userAnswersId",
-             |  "data" : {},
-             |  "lastUpdated" : {
-             |    "$$date" : {
-             |      "$$numberLong" : "1662546803472"
-             |    }
-             |  }
-             |}
-             |""".stripMargin)
+                                          |{
+                                          |  "_id" : "$userAnswersId",
+                                          |  "data" : {},
+                                          |  "lastUpdated" : {
+                                          |    "$$date" : {
+                                          |      "$$numberLong" : "1662546803472"
+                                          |    }
+                                          |  }
+                                          |}
+                                          |""".stripMargin)
 
         "must read correctly" in {
           val result = json.as[UserAnswers]
@@ -149,4 +147,5 @@ class UserAnswersSpec extends SpecBase {
       }
     }
   }
+
 }

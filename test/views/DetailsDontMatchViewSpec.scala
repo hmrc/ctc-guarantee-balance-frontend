@@ -27,25 +27,29 @@ class DetailsDontMatchViewSpec extends FeedbackViewBehaviours {
 
   override val prefix: String = "detailsDontMatch"
 
-  behave like pageWithTitle()
+  behave.like(pageWithTitle())
 
-  behave like pageWithoutBackLink()
+  behave.like(pageWithoutBackLink())
 
-  behave like pageWithHeading()
+  behave.like(pageWithHeading())
 
-  behave like pageWithLink(
-    "try-again",
-    "Check your details and try again",
-    controllers.routes.CheckYourAnswersController.onPageLoad().url
+  behave.like(
+    pageWithLink(
+      "try-again",
+      "Check your details and try again",
+      controllers.routes.CheckYourAnswersController.onPageLoad().url
+    )
   )
 
-  behave like pageWithContent("p", "If your details are correct, contact the NCTS helpdesk (opens in a new tab).")
+  behave.like(pageWithContent("p", "If your details are correct, contact the NCTS helpdesk (opens in a new tab)."))
 
-  behave like pageWithLink(
-    "contact",
-    "contact the NCTS helpdesk (opens in a new tab)",
-    frontendAppConfig.nctsEnquiriesUrl
+  behave.like(
+    pageWithLink(
+      "contact",
+      "contact the NCTS helpdesk (opens in a new tab)",
+      frontendAppConfig.nctsEnquiriesUrl
+    )
   )
 
-  behave like pageWithFeedback()
+  behave.like(pageWithFeedback())
 }

@@ -25,4 +25,5 @@ object TaxIdentifier {
 
   implicit val taxIdentifierFormat: Format[TaxIdentifier] =
     Json.valueFormat[TaxIdentifier]
+
 }

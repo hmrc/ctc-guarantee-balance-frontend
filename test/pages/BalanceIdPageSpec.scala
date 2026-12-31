@@ -29,4 +29,5 @@ class BalanceIdPageSpec extends PageBehaviours {
 
     beRemovable[BalanceId](BalanceIdPage)
   }
+
 }

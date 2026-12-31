@@ -26,22 +26,21 @@ import uk.gov.hmrc.govukfrontend.views.html.components.{Content, SummaryListRow}
 class AnswersHelper(userAnswers: UserAnswers)(implicit messages: Messages) extends SummaryListRowHelper {
 
   def getAnswerAndBuildRow[T](
-    page: QuestionPage[T],
-    formatAnswer: T => Content,
-    prefix: String,
-    id: Option[String],
-    call: Call,
-    args: Any*
+      page: QuestionPage[T],
+      formatAnswer: T => Content,
+      prefix: String,
+      id: Option[String],
+      call: Call,
+      args: Any*
   )(implicit rds: Reads[T]): Option[SummaryListRow] =
-    userAnswers.get(page) map {
-      answer =>
-        buildRow(
-          prefix = prefix,
-          answer = formatAnswer(answer),
-          id = id,
-          call = call,
-          args = args*
-        )
+    userAnswers.get(page).map { answer =>
+      buildRow(
+        prefix = prefix,
+        answer = formatAnswer(answer),
+        id = id,
+        call = call,
+        args = args*
+      )
     }
 
 }

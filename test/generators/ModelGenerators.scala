@@ -45,4 +45,5 @@ trait ModelGenerators {
     Arbitrary {
       Timestamp(LocalDateTime.now())
     }
+
 }

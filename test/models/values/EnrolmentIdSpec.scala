@@ -48,4 +48,5 @@ class EnrolmentIdSpec extends SpecBase {
       }
     }
   }
+
 }

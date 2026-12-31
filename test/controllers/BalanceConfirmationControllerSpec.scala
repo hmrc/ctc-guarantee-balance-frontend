@@ -56,56 +56,51 @@ class BalanceConfirmationControllerSpec extends SpecBase with MockitoSugar with 
 
           val balance = "£8,500.00"
 
-          "when session has referral value" in {
+          "when session has referral value" in
+            forAll(arbitrary[LocalDateTime], arbitrary[Referral]) { (dateTime, referral) =>
+              beforeEach()
 
-            forAll(arbitrary[LocalDateTime], arbitrary[Referral]) {
-              (dateTime, referral) =>
-                beforeEach()
+              val timestamp = Timestamp(dateTime)
 
-                val timestamp = Timestamp(dateTime)
+              when(mockDateTimeService.currentDateTime).thenReturn(dateTime)
 
-                when(mockDateTimeService.currentDateTime).thenReturn(dateTime)
+              val userAnswers = emptyUserAnswers.setValue(BalancePage, balance)
+              setExistingUserAnswers(userAnswers)
 
-                val userAnswers = emptyUserAnswers.setValue(BalancePage, balance)
-                setExistingUserAnswers(userAnswers)
+              val request = FakeRequest(GET, routes.BalanceConfirmationController.onPageLoad().url)
+                .withSession(Referral.key -> referral.toString)
+              val view   = injector.instanceOf[BalanceConfirmationView]
+              val result = route(app, request).value
 
-                val request = FakeRequest(GET, routes.BalanceConfirmationController.onPageLoad().url)
-                  .withSession(Referral.key -> referral.toString)
-                val view   = injector.instanceOf[BalanceConfirmationView]
-                val result = route(app, request).value
+              status(result) mustEqual OK
 
-                status(result) mustEqual OK
+              contentAsString(result) mustEqual
+                view(balance, timestamp, Some(referral))(request, messages).toString
 
-                contentAsString(result) mustEqual
-                  view(balance, timestamp, Some(referral))(request, messages).toString
-
-                verify(mockDateTimeService).currentDateTime
+              verify(mockDateTimeService).currentDateTime
             }
-          }
 
-          "when session does not have referral value" in {
-            forAll(arbitrary[LocalDateTime]) {
-              dateTime =>
-                beforeEach()
+          "when session does not have referral value" in
+            forAll(arbitrary[LocalDateTime]) { dateTime =>
+              beforeEach()
 
-                val timestamp = Timestamp(dateTime)
+              val timestamp = Timestamp(dateTime)
 
-                when(mockDateTimeService.currentDateTime).thenReturn(dateTime)
+              when(mockDateTimeService.currentDateTime).thenReturn(dateTime)
 
-                val userAnswers = emptyUserAnswers.setValue(BalancePage, balance)
+              val userAnswers = emptyUserAnswers.setValue(BalancePage, balance)
 
-                setExistingUserAnswers(userAnswers)
+              setExistingUserAnswers(userAnswers)
 
-                val request = FakeRequest(GET, routes.BalanceConfirmationController.onPageLoad().url)
-                val view    = injector.instanceOf[BalanceConfirmationView]
-                val result  = route(app, request).value
+              val request = FakeRequest(GET, routes.BalanceConfirmationController.onPageLoad().url)
+              val view    = injector.instanceOf[BalanceConfirmationView]
+              val result  = route(app, request).value
 
-                status(result) mustEqual OK
+              status(result) mustEqual OK
 
-                contentAsString(result) mustEqual
-                  view(balance, timestamp, None)(request, messages).toString
+              contentAsString(result) mustEqual
+                view(balance, timestamp, None)(request, messages).toString
             }
-          }
         }
       }
 
@@ -163,4 +158,5 @@ class BalanceConfirmationControllerSpec extends SpecBase with MockitoSugar with 
       }
     }
   }
+
 }

@@ -73,4 +73,5 @@ class SensitiveFormatsSpec extends SpecBase {
       }
     }
   }
+
 }

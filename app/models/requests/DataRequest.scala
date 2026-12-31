@@ -20,33 +20,35 @@ import models.UserAnswers
 import play.api.mvc.{Request, WrappedRequest}
 
 case class OptionalDataRequest[A](
-  request: Request[A],
-  internalId: String,
-  userAnswers: Option[UserAnswers]
+    request: Request[A],
+    internalId: String,
+    userAnswers: Option[UserAnswers]
 ) extends WrappedRequest[A](request)
 
 case class DataRequest[A](
-  request: Request[A],
-  internalId: String,
-  userAnswers: UserAnswers
+    request: Request[A],
+    internalId: String,
+    userAnswers: UserAnswers
 ) extends WrappedRequest[A](request)
 
 class SpecificDataRequestProvider1[T1] {
 
   case class SpecificDataRequest[A](
-    request: Request[A],
-    internalId: String,
-    userAnswers: UserAnswers,
-    arg: T1
+      request: Request[A],
+      internalId: String,
+      userAnswers: UserAnswers,
+      arg: T1
   ) extends WrappedRequest[A](request)
+
 }
 
 class SpecificDataRequestProvider2[T1, T2] {
 
   case class SpecificDataRequest[A](
-    request: Request[A],
-    internalId: String,
-    userAnswers: UserAnswers,
-    arg: (T1, T2)
+      request: Request[A],
+      internalId: String,
+      userAnswers: UserAnswers,
+      arg: (T1, T2)
   ) extends WrappedRequest[A](request)
+
 }

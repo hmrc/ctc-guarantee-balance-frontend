@@ -31,9 +31,7 @@ class ReferralActionSpec extends SpecBase {
 
   private class Harness(referralAction: ReferralAction) {
 
-    def test(): Action[AnyContent] = referralAction {
-      _ => Results.Ok
-    }
+    def test(): Action[AnyContent] = referralAction(_ => Results.Ok)
   }
 
   private val mockReferralService = mock[ReferralService]
@@ -41,22 +39,19 @@ class ReferralActionSpec extends SpecBase {
   "Referral Action" - {
 
     "when referral provided" - {
-      "must store referral in session" in {
+      "must store referral in session" in
+        forAll(arbitrary[Referral]) { referral =>
+          when(mockReferralService.setReferralInSession(any(), any())(any()))
+            .thenReturn(Results.Ok.withSession(Referral.key -> referral.toString))
 
-        forAll(arbitrary[Referral]) {
-          referral =>
-            when(mockReferralService.setReferralInSession(any(), any())(any()))
-              .thenReturn(Results.Ok.withSession(Referral.key -> referral.toString))
+          val referralAction = new ReferralAction(Some(referral))(mockReferralService)
 
-            val referralAction = new ReferralAction(Some(referral))(mockReferralService)
+          val harness = new Harness(referralAction)
+          val result  = harness.test()(fakeRequest)
 
-            val harness = new Harness(referralAction)
-            val result  = harness.test()(fakeRequest)
-
-            status(result) mustEqual OK
-            session(result).get(Referral.key).get mustEqual referral.toString
+          status(result) mustEqual OK
+          session(result).get(Referral.key).get mustEqual referral.toString
         }
-      }
     }
 
     "when referral not provided" - {
@@ -72,4 +67,5 @@ class ReferralActionSpec extends SpecBase {
       }
     }
   }
+
 }
