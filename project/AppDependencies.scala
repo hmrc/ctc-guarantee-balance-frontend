@@ -3,7 +3,7 @@ import sbt.*
 object AppDependencies {
 
   private val mongoVersion     = "2.14.0"
-  private val bootstrapVersion = "10.9.0"
+  private val bootstrapVersion = "10.10.0"
 
   val compile: Seq[ModuleID] = Seq(
     play.sbt.PlayImport.ws,
